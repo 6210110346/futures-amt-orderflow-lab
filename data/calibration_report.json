@@ -1,0 +1,9 @@
+{
+  "n_1m_bars_tested": 87840,
+  "pearson_r_1m": 0.755,
+  "spearman_rho_1m": 0.6138,
+  "directional_sign_accuracy_1m": 0.7982,
+  "pearson_r_5m_subbar_fused": 0.8005,
+  "spearman_rho_5m_subbar_fused": 0.6927,
+  "directional_sign_accuracy_5m_subbar_fused": 0.8185
+}
