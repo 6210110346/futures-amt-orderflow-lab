@@ -162,3 +162,75 @@ PROP_FIRM_PLANS: Dict[str, PropFirmPlan] = {
         monthly_fee_usd=167.0,
     ),
 }
+
+
+@dataclass(frozen=True)
+class LucidDailyTierSpec:
+    tier_name: str              # "50K", "100K", "150K"
+    account_size: float
+    profit_target: float        # $3,000 / $6,000 / $9,000
+    max_loss_limit: float       # $2,000 / $3,000 / $4,500
+    soft_dll_usd: float         # LucidDaily Soft DLL: $1,200 / $1,800 / $2,700 (pauses session, not breach)
+    personal_dll_usd: float     # Desk safety stop (~18% of MLL)
+    consistency_cap_pct: float  # 0.50 (50% Best Day / Total Profit on Eval; 0% on Funded!)
+    lock_offset_usd: float      # Trailing floor locks at Starting Balance + $100
+    max_micros: int             # 40 / 60 / 100 Micros (4 / 6 / 10 Minis)
+    eval_fee_onetime_usd: float # One-time fee, $0 activation fee (Dec 2026 verified)
+    payout_buffer_usd: float    # Profit above start needed before daily payout ($2,100 / $3,100 / $4,600)
+    risk_budget_per_trade: float  # 8.0% of each tier's real MLL ($160 / $240 / $360)
+    max_risk_cap_per_trade: float # 13.0% of MLL cap for wide-ATR bars ($260 / $390 / $585)
+
+
+# Official Lucid Trading — LucidDaily Rules (Verified Dec 2026)
+# Notice the structural asymmetry:
+#   50K  -> Target/MLL = $3,000 / $2,000 = 1.50x
+#   100K -> Target/MLL = $6,000 / $3,000 = 2.00x (33.3% harder hurdle!)
+#   150K -> Target/MLL = $9,000 / $4,500 = 2.00x (33.3% harder hurdle, but best micro granularity!)
+LUCID_DAILY_TIERS: Dict[str, LucidDailyTierSpec] = {
+    "50K": LucidDailyTierSpec(
+        tier_name="50K",
+        account_size=50_000.0,
+        profit_target=3_000.0,
+        max_loss_limit=2_000.0,
+        soft_dll_usd=1_200.0,
+        personal_dll_usd=360.0,
+        consistency_cap_pct=0.50,
+        lock_offset_usd=100.0,
+        max_micros=40,
+        eval_fee_onetime_usd=99.71,
+        payout_buffer_usd=2_100.0,
+        risk_budget_per_trade=160.0,
+        max_risk_cap_per_trade=260.0,
+    ),
+    "100K": LucidDailyTierSpec(
+        tier_name="100K",
+        account_size=100_000.0,
+        profit_target=6_000.0,
+        max_loss_limit=3_000.0,
+        soft_dll_usd=1_800.0,
+        personal_dll_usd=540.0,
+        consistency_cap_pct=0.50,
+        lock_offset_usd=100.0,
+        max_micros=60,
+        eval_fee_onetime_usd=162.74,
+        payout_buffer_usd=3_100.0,
+        risk_budget_per_trade=240.0,
+        max_risk_cap_per_trade=390.0,
+    ),
+    "150K": LucidDailyTierSpec(
+        tier_name="150K",
+        account_size=150_000.0,
+        profit_target=9_000.0,
+        max_loss_limit=4_500.0,
+        soft_dll_usd=2_700.0,
+        personal_dll_usd=810.0,
+        consistency_cap_pct=0.50,
+        lock_offset_usd=100.0,
+        max_micros=100,
+        eval_fee_onetime_usd=235.87,
+        payout_buffer_usd=4_600.0,
+        risk_budget_per_trade=360.0,
+        max_risk_cap_per_trade=585.0,
+    ),
+}
+

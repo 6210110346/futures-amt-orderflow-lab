@@ -24,7 +24,23 @@
 
 ---
 
-## 📚 หลักสูตรสอนเทรดกองทุนฟิวเจอร์สด้วย Order Flow & AMT (6 บทเรียนฉบับจับมือทำ)
+## 🏆 ผลทดสอบเปรียบเทียบ LucidDaily 50K vs 100K vs 150K (20 พอร์ต/ขนาด & 10,000-Path MC)
+
+จำลองตามกฎจริงของ **LucidDaily (Lucid Trading, Dec 2026)** โดยรัน Backtest ใหม่แยกแต่ละขนาดพอร์ตด้วยสเกลสัญญา Micro จริง (`8% MLL/ไม้` = `$160 / $240 / $360`) และทดสอบแบบ **Paired 20-Account Cohort** (พอร์ต `#01..#20` เจอลำดับวันตลาด CME ชุดเดียวกันเป๊ะทั้ง 3 ขนาด รวม 120 พอร์ตทั้งโหมด `EOD` และ `Intraday`):
+
+| ขนาดพอร์ต | Target / MLL (อัตราส่วน) | ค่าสอบครั้งเดียว | 50/50 Scale-Out ได้ | สอบผ่านจริง (20 พอร์ต EOD) | อัตราสอบผ่าน 10k MC (EOD) | อัตราสอบผ่าน 10k MC (Intraday) | ต้นทุนคาดหวังต่อ `$1K MLL` | โอกาสถึงถอนเงินแรก (End-to-End) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`50K` (ดีที่สุด!)** | `$3,000 / $2,000` (**`1.50x`**) | `$99.71` | 62.8% | **16 / 20 (80%)** | **86.34%** *(25 วัน)* | **82.24%** | **`$57.74`** *(ถูกสุด!)* | **70.99%** |
+| **`100K` (โซนอับ)** | `$6,000 / $3,000` (**`2.00x`**) | `$162.74` | 79.8% | 13 / 20 (65%) | 78.01% *(31 วัน)* | 73.72% | `$69.54` *(แพงสุด!)* | 59.79% |
+| **`150K` (อัปเกรดทีหลัง)** | `$9,000 / $4,500` (**`2.00x`**) | `$235.87` | **92.9%** | 14 / 20 (70%) | 78.58% *(34 วัน)* | 74.47% | `$66.70` *(คุ้มกว่า 100K)* | 60.99% |
+
+> **ข้อค้นพบสำคัญ:** พอร์ต **`50K`** ชนะขาดทุกมิติเพราะด่าน `Target/MLL` อยู่ที่ **`1.50x`** (เบากว่า `100K/150K` ที่ `2.00x` ถึง 33.3%) และเลือกโหมด **`EOD Trailing`** ช่วยเพิ่มอัตราสอบผ่านอีก **`+4.1% ถึง +4.3%`** กลยุทธ์ที่คุ้มที่สุดภายใต้โควตา `5 Funded Accounts` คือ **ปั้น `5 × 50K` (`$10,000 MLL`) ก่อน แล้วค่อยข้าม `100K` ไปอัปเกรดเป็น `150K` ทีหลัง**
+
+![เปรียบเทียบ LucidDaily 50K vs 100K vs 150K](results/figures/07_lucid_daily_50k_100k_150k_comparison.png)
+
+---
+
+## 📚 หลักสูตรสอนเทรดกองทุนฟิวเจอร์สด้วย Order Flow & AMT (7 บทเรียนฉบับจับมือทำ)
 
 เราเรียบเรียงความรู้และข้อค้นพบทั้งหมดจากข้อมูลจริงเป็นบทเรียนภาษาไทยที่ **ละเอียดลึกถึงแก่นสถาบัน แต่อ่านเข้าใจง่ายเหมือนมีพี่เลี้ยงนั่งสอนข้างจอ**:
 
@@ -40,6 +56,8 @@
    - ผลทดสอบ Walk-Forward Out-of-Sample, การกระจายตัวของ `R-Multiple` & `MAE/MFE`, สถิติรายสินค้า (`MGC`, `MCL`, `MNQ`, `MES`) และข้อห้ามสำคัญจากสิ่งที่ทดสอบแล้วขาดทุนจริง
 6. ⏱️ **[บทที่ 6: คู่มือเทรดจริงหน้างานตามเวลาประเทศไทย (Step-by-Step Checklist)](course/06_Step_by_Step_Execution_Checklist_คู่มือเทรดจริงหน้างานเวลาไทย.md)**
    - ตารางเวลาเทรดสำหรับคนไทย (ทั้งฤดูร้อน DST และฤดูหนาว), การตั้งค่ากราฟจริง, **ใบเช็คลิสต์ 7 ข้อก่อนกดเทรด** และแผนปั้นพอร์ต 90 วันสู่การถอนเงินจริง
+7. 🏆 **[บทที่ 7: เจาะลึกผลสอบ LucidDaily 50K vs 100K vs 150K (จำลอง 20 พอร์ต/ขนาด & 10,000-Path MC)](course/07_LucidDaily_50K_100K_150K_เจาะลึกผลสอบ20พอร์ต.md)**
+   - ผ่าความต่างระหว่าง `50K`, `100K`, `150K` ทั้งกฎ `Target/MLL`, ผลของ Micro Contract Granularity (`50/50 Scale-Out`), กรณีศึกษาพอร์ตคู่เทียบ `#01/#04/#12/#14/#18`, ผลกระทบ `EOD` vs `Intraday` และแผนขยายพอร์ตสูงสุด `5 Funded Accounts`
 
 ---
 
@@ -60,41 +78,51 @@
 ### 5. การกระจายตัวของกำไร/ขาดทุน (R-Multiple) และพฤติกรรม MAE vs MFE
 ![การกระจายตัว R-Multiple และ MAE vs MFE](results/figures/06_r_distribution_and_mae_mfe.png)
 
+### 6. เส้น Equity Curve พอร์ตจำลอง 20 พอร์ตต่อขนาด: LucidDaily 50K vs 100K vs 150K
+![เส้น Equity Curve 20 พอร์ตต่อขนาด LucidDaily](results/figures/08_lucid_20_accounts_equity_grid.png)
+
 ---
 
 ## 🗂️ โครงสร้างโปรเจกต์ (Repository Architecture)
 
 ```text
 futures-amt-orderflow-lab/
-├── README.md                         # ภาพรวมงานวิจัย สรุปสถิติ และสารบัญหลักสูตร
-├── requirements.txt                  # ไลบรารี Python สำหรับรันงานวิจัยและชุดทดสอบ
-├── run_all_research.py               # สคริปต์หลักรัน Backtest, Monte Carlo และสร้างกราฟทั้งหมดในคำสั่งเดียว
-├── course/                           # หลักสูตรสอนเทรดภาษาไทยอย่างละเอียด 6 บทเรียน
+├── README.md                              # ภาพรวมงานวิจัย สรุปสถิติ และสารบัญหลักสูตร
+├── requirements.txt                       # ไลบรารี Python สำหรับรันงานวิจัยและชุดทดสอบ
+├── run_all_research.py                    # สคริปต์หลักรัน Backtest 165 ไม้, Monte Carlo และสร้างกราฟ 01–06
+├── course/                                # หลักสูตรสอนเทรดภาษาไทยอย่างละเอียด 7 บทเรียน
 │   ├── 01_AMT_Foundation_เข้าใจตลาดแบบสถาบัน.md
 │   ├── 02_OrderFlow_อ่านแรงซื้อขายจริงในแท่งเทียน.md
 │   ├── 03_The_3_Playbook_Setups_ท่าไม้ตายทำกำไร.md
 │   ├── 04_Prop_Firm_Survival_คณิตศาสตร์สอบกองทุนให้ผ่านและถอนเงินจริง.md
 │   ├── 05_Backtest_Deep_Dive_เจาะลึกสถิติจริงกว่า100ไม้.md
-│   └── 06_Step_by_Step_Execution_Checklist_คู่มือเทรดจริงหน้างานเวลาไทย.md
+│   ├── 06_Step_by_Step_Execution_Checklist_คู่มือเทรดจริงหน้างานเวลาไทย.md
+│   └── 07_LucidDaily_50K_100K_150K_เจาะลึกผลสอบ20พอร์ต.md
 ├── data/
-│   ├── fetch_market_data.py          # สคริปต์ดึงข้อมูล CME Futures (5m/2m/1m) และ L1 Taker Delta Archive
-│   ├── calibration_report.json       # ผลสอบเทียบ Sub-Bar BVC+CLV กับ True Exchange L1 Taker Delta
-│   └── raw/                          # ข้อมูลราคาฟิวเจอร์สจริงแบบบีบอัด (.csv.gz) สำหรับรันซ้ำแบบ Offline ได้ทันที
+│   ├── fetch_market_data.py               # สคริปต์ดึงข้อมูล CME Futures (5m/2m/1m) และ L1 Taker Delta Archive
+│   ├── calibration_report.json            # ผลสอบเทียบ Sub-Bar BVC+CLV กับ True Exchange L1 Taker Delta
+│   └── raw/                               # ข้อมูลราคาฟิวเจอร์สจริงแบบบีบอัด (.csv.gz) สำหรับรันซ้ำแบบ Offline ได้ทันที
 ├── src/
-│   ├── instruments.py                # สเปกสัญญา CME Micro (MES, MNQ, MGC, MCL) และกฎกองทุนปี 2026
-│   ├── volume_profile.py             # เอนจินคำนวณ 70% Value Area (POC, VAH, VAL, HVN/LVN), IB และ RTH VWAP
-│   ├── orderflow.py                  # เอนจินสกัด 1m/2m Sub-Bar Order Flow Delta, CVD, Absorption & Divergence
-│   ├── strategy_amt.py               # ลอจิกสัญญาณ 3 ท่าไม้ตาย AMT + Order Flow (Zero Lookahead)
-│   ├── backtester.py                 # เอนจินจำลองการจับคู่ออเดอร์ระดับแท่งย่อย 1m/2m (Pessimistic Stop-First)
-│   ├── prop_simulator.py             # เครื่องจำลองกฎ EOD / Intraday Trailing Drawdown & 10,000-Path Monte Carlo
-│   └── charts.py                     # ระบบสร้างกราฟวิเคราะห์ระดับสถาบันทั้ง 6 ภาพ
+│   ├── instruments.py                     # สเปกสัญญา CME Micro (MES, MNQ, MGC, MCL) และกฎกองทุน + LucidDaily 50K/100K/150K
+│   ├── volume_profile.py                  # เอนจินคำนวณ 70% Value Area (POC, VAH, VAL, HVN/LVN), IB และ RTH VWAP
+│   ├── orderflow.py                       # เอนจินสกัด 1m/2m Sub-Bar Order Flow Delta, CVD, Absorption & Divergence (Zero-bfill)
+│   ├── strategy_amt.py                    # ลอจิกสัญญาณ 3 ท่าไม้ตาย AMT + Order Flow (Zero Lookahead)
+│   ├── backtester.py                      # เอนจินจำลองการจับคู่ออเดอร์ระดับแท่งย่อย 1m/2m (Pessimistic Stop-First)
+│   ├── prop_simulator.py                  # เครื่องจำลองกฎ EOD / Intraday Trailing Drawdown & 10,000-Path Monte Carlo
+│   ├── lucid_daily_study.py               # ระบบวิจัยเปรียบเทียบ LucidDaily 50K/100K/150K (20 พอร์ต/ขนาด + 10k MC + กราฟ 07–08)
+│   ├── export_to_gsheets.py               # สคริปต์ส่งออกสมุดบันทึก Backtest & LucidDaily Study ไปยัง Google Sheets
+│   └── charts.py                          # ระบบสร้างกราฟวิเคราะห์ระดับสถาบันทั้ง 6 ภาพหลัก
 ├── results/
-│   ├── trades_cme_backtest.csv       # บันทึกไม้เทรดจริงครบทั้ง 165 ไม้พร้อมค่าพารามิเตอร์ทุกคอลัมน์
-│   ├── trades_cme_subbar_highres.csv # บันทึก 86 ไม้ในช่วงที่มีข้อมูล 1m/2m Sub-Bar Order Flow ความละเอียดสูง
-│   ├── summary_metrics.json          # รายงานสถิติเชิงลึกทั้งหมดในรูปแบบ JSON
-│   └── figures/                      # กราฟวิเคราะห์ความละเอียดสูง (.png)
+│   ├── trades_cme_backtest.csv            # บันทึกไม้เทรดจริงครบทั้ง 165 ไม้พร้อมค่าพารามิเตอร์ทุกคอลัมน์
+│   ├── trades_cme_subbar_highres.csv      # บันทึก 86 ไม้ในช่วงที่มีข้อมูล 1m/2m Sub-Bar Order Flow ความละเอียดสูง
+│   ├── lucid_daily_20_accounts_eod.csv    # บันทึกผลสอบรายพอร์ต 60 พอร์ต (20x3 ขนาด) โหมด EOD Trailing
+│   ├── lucid_daily_20_accounts_intraday.csv # บันทึกผลสอบรายพอร์ต 60 พอร์ต (20x3 ขนาด) โหมด Intraday Trailing
+│   ├── lucid_daily_20_accounts_full60d_eod.csv # บันทึกผลสอบ Stress Test 60 พอร์ตบนข้อมูลเต็ม 60 วัน
+│   ├── lucid_daily_study_summary.json     # รายงานสถิติเชิงลึก LucidDaily 50K/100K/150K
+│   ├── summary_metrics.json               # รายงานสถิติเชิงลึกหลักในรูปแบบ JSON
+│   └── figures/                           # กราฟวิเคราะห์ความละเอียดสูง 01–08 (.png)
 └── tests/
-    └── test_engine.py                # ชุดทดสอบ Pytest ยืนยันความถูกต้องของ Value Area 70% และ Zero Lookahead
+    └── test_engine.py                     # ชุดทดสอบ Pytest ยืนยัน Value Area 70%, Zero-Lookahead และกฎ LucidDaily
 ```
 
 ---
@@ -105,14 +133,17 @@ futures-amt-orderflow-lab/
 # 1. ติดตั้งไลบรารีที่จำเป็น
 pip install -r requirements.txt
 
-# 2. รันชุดทดสอบความถูกต้องของคณิตศาสตร์ Volume Profile, Zero-Lookahead และกฎ Drawdown กองทุน
+# 2. รันชุดทดสอบความถูกต้องของคณิตศาสตร์ Volume Profile, Zero-Lookahead และกฎ LucidDaily
 python3 -m pytest -v tests/test_engine.py
 
-# 3. รันระบบวิจัยเต็มรูปแบบ (สอบเทียบ L1 Order Flow + Backtest 165 ไม้ + Monte Carlo 10,000 รอบ + สร้างกราฟ)
+# 3. รันระบบวิจัยหลัก (สอบเทียบ L1 Order Flow + Backtest 165 ไม้ + Monte Carlo 10,000 รอบ + สร้างกราฟ 01–06)
 python3 run_all_research.py
 
-# (ทางเลือก) ดึงข้อมูลตลาด CME ล่าสุดใหม่จาก API
-python3 data/fetch_market_data.py
+# 4. รันงานวิจัยเปรียบเทียบ LucidDaily 50K vs 100K vs 150K (20 พอร์ต/ขนาด + 10,000 MC + กราฟ 07–08)
+python3 src/lucid_daily_study.py
+
+# (ทางเลือก) ส่งออกผลลัพธ์ไปยัง Google Sheets
+python3 src/export_to_gsheets.py --spreadsheet-id <YOUR_SPREADSHEET_ID>
 ```
 
 ---

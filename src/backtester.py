@@ -83,6 +83,7 @@ def run_instrument_backtest(
     max_risk_cap_usd: float = 260.0,
     max_trades_per_session: int = 2,
     session_loss_lock_usd: float = -320.0,
+    max_contracts_override: Optional[int] = None,
 ) -> List[ExecutedTrade]:
     """
     Execute causal backtest for a single CME Micro Futures instrument.
@@ -91,6 +92,7 @@ def run_instrument_backtest(
     if not signals or df_5m.empty:
         return trades
 
+    max_contracts_cap = max_contracts_override if max_contracts_override is not None else spec.max_contracts_50k
     flat_cutoff = _add_minutes_hhmm(spec.rth_end, -10)
     slip_px = spec.slippage_ticks * spec.tick_size
 
@@ -159,7 +161,7 @@ def run_instrument_backtest(
             continue
 
         n_total = int(np.round(risk_budget_usd / risk_per_contract))
-        n_total = max(1, min(n_total, spec.max_contracts_50k))
+        n_total = max(1, min(n_total, max_contracts_cap))
         if n_total * risk_per_contract > max_risk_cap_usd and n_total > 1:
             n_total -= 1
 

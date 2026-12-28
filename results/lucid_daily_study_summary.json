@@ -1,0 +1,489 @@
+{
+  "lucid_daily_verified_rules_dec2026": {
+    "50K": {
+      "tier_name": "50K",
+      "account_size": 50000.0,
+      "profit_target": 3000.0,
+      "max_loss_limit": 2000.0,
+      "soft_dll_usd": 1200.0,
+      "personal_dll_usd": 360.0,
+      "consistency_cap_pct": 0.5,
+      "lock_offset_usd": 100.0,
+      "max_micros": 40,
+      "eval_fee_onetime_usd": 99.71,
+      "payout_buffer_usd": 2100.0,
+      "risk_budget_per_trade": 160.0,
+      "max_risk_cap_per_trade": 260.0
+    },
+    "100K": {
+      "tier_name": "100K",
+      "account_size": 100000.0,
+      "profit_target": 6000.0,
+      "max_loss_limit": 3000.0,
+      "soft_dll_usd": 1800.0,
+      "personal_dll_usd": 540.0,
+      "consistency_cap_pct": 0.5,
+      "lock_offset_usd": 100.0,
+      "max_micros": 60,
+      "eval_fee_onetime_usd": 162.74,
+      "payout_buffer_usd": 3100.0,
+      "risk_budget_per_trade": 240.0,
+      "max_risk_cap_per_trade": 390.0
+    },
+    "150K": {
+      "tier_name": "150K",
+      "account_size": 150000.0,
+      "profit_target": 9000.0,
+      "max_loss_limit": 4500.0,
+      "soft_dll_usd": 2700.0,
+      "personal_dll_usd": 810.0,
+      "consistency_cap_pct": 0.5,
+      "lock_offset_usd": 100.0,
+      "max_micros": 100,
+      "eval_fee_onetime_usd": 235.87,
+      "payout_buffer_usd": 4600.0,
+      "risk_budget_per_trade": 360.0,
+      "max_risk_cap_per_trade": 585.0
+    }
+  },
+  "per_tier_real_micro_backtest_stats": {
+    "50K": {
+      "risk_budget_usd": 160.0,
+      "target_to_mll_ratio": 1.5,
+      "eval_fee_usd": 99.71,
+      "full_60d_trades": 165,
+      "full_60d_win_rate_pct": 50.91,
+      "full_60d_profit_factor": 1.31,
+      "full_60d_net_pnl_usd": 3968.93,
+      "full_60d_max_dd_usd": -2310.79,
+      "full_60d_max_dd_pct_mll": 115.5,
+      "highres_trades": 86,
+      "highres_win_rate_pct": 55.81,
+      "highres_profit_factor": 1.46,
+      "highres_net_pnl_usd": 2797.96,
+      "highres_expectancy_r": 0.187,
+      "highres_max_dd_usd": -1577.05,
+      "highres_max_dd_pct_mll": 78.9,
+      "highres_sharpe": 4.72,
+      "pct_trades_with_50_50_scaleout": 62.8,
+      "avg_micros_all": 2.63,
+      "avg_micros_mnq": 1.1
+    },
+    "100K": {
+      "risk_budget_usd": 240.0,
+      "target_to_mll_ratio": 2.0,
+      "eval_fee_usd": 162.74,
+      "full_60d_trades": 163,
+      "full_60d_win_rate_pct": 50.92,
+      "full_60d_profit_factor": 1.26,
+      "full_60d_net_pnl_usd": 5010.18,
+      "full_60d_max_dd_usd": -3551.06,
+      "full_60d_max_dd_pct_mll": 118.4,
+      "highres_trades": 84,
+      "highres_win_rate_pct": 55.95,
+      "highres_profit_factor": 1.47,
+      "highres_net_pnl_usd": 4263.07,
+      "highres_expectancy_r": 0.22,
+      "highres_max_dd_usd": -2364.69,
+      "highres_max_dd_pct_mll": 78.8,
+      "highres_sharpe": 4.42,
+      "pct_trades_with_50_50_scaleout": 79.8,
+      "avg_micros_all": 3.89,
+      "avg_micros_mnq": 1.31
+    },
+    "150K": {
+      "risk_budget_usd": 360.0,
+      "target_to_mll_ratio": 2.0,
+      "eval_fee_usd": 235.87,
+      "full_60d_trades": 165,
+      "full_60d_win_rate_pct": 49.7,
+      "full_60d_profit_factor": 1.2,
+      "full_60d_net_pnl_usd": 5799.5,
+      "full_60d_max_dd_usd": -6002.48,
+      "full_60d_max_dd_pct_mll": 133.4,
+      "highres_trades": 84,
+      "highres_win_rate_pct": 54.76,
+      "highres_profit_factor": 1.45,
+      "highres_net_pnl_usd": 5954.88,
+      "highres_expectancy_r": 0.183,
+      "highres_max_dd_usd": -3939.17,
+      "highres_max_dd_pct_mll": 87.5,
+      "highres_sharpe": 4.36,
+      "pct_trades_with_50_50_scaleout": 92.9,
+      "avg_micros_all": 5.81,
+      "avg_micros_mnq": 1.92
+    }
+  },
+  "highres_orderflow_study": {
+    "EOD_TRAILING": {
+      "50K": {
+        "account_size_usd": 50000.0,
+        "profit_target_usd": 3000.0,
+        "max_loss_limit_usd": 2000.0,
+        "target_to_mll_ratio": 1.5,
+        "soft_dll_usd": 1200.0,
+        "eval_fee_onetime_usd": 99.71,
+        "cohort_20_accounts": {
+          "passed_count": 16,
+          "breached_count": 4,
+          "in_progress_count": 0,
+          "pass_rate_pct": 80.0,
+          "median_days_to_pass": 30,
+          "median_trades_to_pass": 97,
+          "total_fees_20_accounts_usd": 1994.2,
+          "total_funded_mll_unlocked_usd": 32000.0,
+          "effective_cost_per_passed_account_usd": 124.64
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 86.34,
+          "eval_breach_rate_pct": 13.56,
+          "median_days_to_pass": 25,
+          "median_trades_to_pass": 84,
+          "expected_eval_cost_per_funded_account_usd": 115.49,
+          "expected_cost_per_1k_funded_mll_usd": 57.74,
+          "funded_stage_first_payout_prob_pct": 82.22,
+          "funded_median_days_to_first_payout": 20,
+          "end_to_end_eval_to_payout_prob_pct": 70.99
+        }
+      },
+      "100K": {
+        "account_size_usd": 100000.0,
+        "profit_target_usd": 6000.0,
+        "max_loss_limit_usd": 3000.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 1800.0,
+        "eval_fee_onetime_usd": 162.74,
+        "cohort_20_accounts": {
+          "passed_count": 13,
+          "breached_count": 7,
+          "in_progress_count": 0,
+          "pass_rate_pct": 65.0,
+          "median_days_to_pass": 38,
+          "median_trades_to_pass": 116,
+          "total_fees_20_accounts_usd": 3254.8,
+          "total_funded_mll_unlocked_usd": 39000.0,
+          "effective_cost_per_passed_account_usd": 250.37
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 78.01,
+          "eval_breach_rate_pct": 21.54,
+          "median_days_to_pass": 31,
+          "median_trades_to_pass": 102,
+          "expected_eval_cost_per_funded_account_usd": 208.61,
+          "expected_cost_per_1k_funded_mll_usd": 69.54,
+          "funded_stage_first_payout_prob_pct": 76.65,
+          "funded_median_days_to_first_payout": 16,
+          "end_to_end_eval_to_payout_prob_pct": 59.79
+        }
+      },
+      "150K": {
+        "account_size_usd": 150000.0,
+        "profit_target_usd": 9000.0,
+        "max_loss_limit_usd": 4500.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 2700.0,
+        "eval_fee_onetime_usd": 235.87,
+        "cohort_20_accounts": {
+          "passed_count": 14,
+          "breached_count": 5,
+          "in_progress_count": 1,
+          "pass_rate_pct": 70.0,
+          "median_days_to_pass": 34,
+          "median_trades_to_pass": 106,
+          "total_fees_20_accounts_usd": 4717.4,
+          "total_funded_mll_unlocked_usd": 63000.0,
+          "effective_cost_per_passed_account_usd": 336.96
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 78.58,
+          "eval_breach_rate_pct": 20.71,
+          "median_days_to_pass": 34,
+          "median_trades_to_pass": 111,
+          "expected_eval_cost_per_funded_account_usd": 300.17,
+          "expected_cost_per_1k_funded_mll_usd": 66.7,
+          "funded_stage_first_payout_prob_pct": 77.62,
+          "funded_median_days_to_first_payout": 17,
+          "end_to_end_eval_to_payout_prob_pct": 60.99
+        }
+      }
+    },
+    "INTRADAY_TRAILING": {
+      "50K": {
+        "account_size_usd": 50000.0,
+        "profit_target_usd": 3000.0,
+        "max_loss_limit_usd": 2000.0,
+        "target_to_mll_ratio": 1.5,
+        "soft_dll_usd": 1200.0,
+        "eval_fee_onetime_usd": 99.71,
+        "cohort_20_accounts": {
+          "passed_count": 14,
+          "breached_count": 6,
+          "in_progress_count": 0,
+          "pass_rate_pct": 70.0,
+          "median_days_to_pass": 27,
+          "median_trades_to_pass": 89,
+          "total_fees_20_accounts_usd": 1994.2,
+          "total_funded_mll_unlocked_usd": 28000.0,
+          "effective_cost_per_passed_account_usd": 142.44
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 82.24,
+          "eval_breach_rate_pct": 17.68,
+          "median_days_to_pass": 24,
+          "median_trades_to_pass": 81,
+          "expected_eval_cost_per_funded_account_usd": 121.24,
+          "expected_cost_per_1k_funded_mll_usd": 60.62,
+          "funded_stage_first_payout_prob_pct": 82.22,
+          "funded_median_days_to_first_payout": 20,
+          "end_to_end_eval_to_payout_prob_pct": 67.62
+        }
+      },
+      "100K": {
+        "account_size_usd": 100000.0,
+        "profit_target_usd": 6000.0,
+        "max_loss_limit_usd": 3000.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 1800.0,
+        "eval_fee_onetime_usd": 162.74,
+        "cohort_20_accounts": {
+          "passed_count": 12,
+          "breached_count": 8,
+          "in_progress_count": 0,
+          "pass_rate_pct": 60.0,
+          "median_days_to_pass": 31,
+          "median_trades_to_pass": 98,
+          "total_fees_20_accounts_usd": 3254.8,
+          "total_funded_mll_unlocked_usd": 36000.0,
+          "effective_cost_per_passed_account_usd": 271.23
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 73.72,
+          "eval_breach_rate_pct": 25.94,
+          "median_days_to_pass": 30,
+          "median_trades_to_pass": 99,
+          "expected_eval_cost_per_funded_account_usd": 220.75,
+          "expected_cost_per_1k_funded_mll_usd": 73.58,
+          "funded_stage_first_payout_prob_pct": 76.65,
+          "funded_median_days_to_first_payout": 16,
+          "end_to_end_eval_to_payout_prob_pct": 56.51
+        }
+      },
+      "150K": {
+        "account_size_usd": 150000.0,
+        "profit_target_usd": 9000.0,
+        "max_loss_limit_usd": 4500.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 2700.0,
+        "eval_fee_onetime_usd": 235.87,
+        "cohort_20_accounts": {
+          "passed_count": 14,
+          "breached_count": 5,
+          "in_progress_count": 1,
+          "pass_rate_pct": 70.0,
+          "median_days_to_pass": 34,
+          "median_trades_to_pass": 106,
+          "total_fees_20_accounts_usd": 4717.4,
+          "total_funded_mll_unlocked_usd": 63000.0,
+          "effective_cost_per_passed_account_usd": 336.96
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 74.47,
+          "eval_breach_rate_pct": 24.95,
+          "median_days_to_pass": 33,
+          "median_trades_to_pass": 108,
+          "expected_eval_cost_per_funded_account_usd": 316.73,
+          "expected_cost_per_1k_funded_mll_usd": 70.38,
+          "funded_stage_first_payout_prob_pct": 77.62,
+          "funded_median_days_to_first_payout": 17,
+          "end_to_end_eval_to_payout_prob_pct": 57.8
+        }
+      }
+    }
+  },
+  "full_60d_stress_test_study": {
+    "EOD_TRAILING": {
+      "50K": {
+        "account_size_usd": 50000.0,
+        "profit_target_usd": 3000.0,
+        "max_loss_limit_usd": 2000.0,
+        "target_to_mll_ratio": 1.5,
+        "soft_dll_usd": 1200.0,
+        "eval_fee_onetime_usd": 99.71,
+        "cohort_20_accounts": {
+          "passed_count": 15,
+          "breached_count": 5,
+          "in_progress_count": 0,
+          "pass_rate_pct": 75.0,
+          "median_days_to_pass": 20,
+          "median_trades_to_pass": 68,
+          "total_fees_20_accounts_usd": 1994.2,
+          "total_funded_mll_unlocked_usd": 30000.0,
+          "effective_cost_per_passed_account_usd": 132.95
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 69.25,
+          "eval_breach_rate_pct": 30.64,
+          "median_days_to_pass": 24,
+          "median_trades_to_pass": 82,
+          "expected_eval_cost_per_funded_account_usd": 143.99,
+          "expected_cost_per_1k_funded_mll_usd": 72.0,
+          "funded_stage_first_payout_prob_pct": 66.45,
+          "funded_median_days_to_first_payout": 20,
+          "end_to_end_eval_to_payout_prob_pct": 46.02
+        }
+      },
+      "100K": {
+        "account_size_usd": 100000.0,
+        "profit_target_usd": 6000.0,
+        "max_loss_limit_usd": 3000.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 1800.0,
+        "eval_fee_onetime_usd": 162.74,
+        "cohort_20_accounts": {
+          "passed_count": 14,
+          "breached_count": 6,
+          "in_progress_count": 0,
+          "pass_rate_pct": 70.0,
+          "median_days_to_pass": 30,
+          "median_trades_to_pass": 99,
+          "total_fees_20_accounts_usd": 3254.8,
+          "total_funded_mll_unlocked_usd": 42000.0,
+          "effective_cost_per_passed_account_usd": 232.49
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 62.94,
+          "eval_breach_rate_pct": 35.74,
+          "median_days_to_pass": 36,
+          "median_trades_to_pass": 121,
+          "expected_eval_cost_per_funded_account_usd": 258.56,
+          "expected_cost_per_1k_funded_mll_usd": 86.19,
+          "funded_stage_first_payout_prob_pct": 65.09,
+          "funded_median_days_to_first_payout": 19,
+          "end_to_end_eval_to_payout_prob_pct": 40.97
+        }
+      },
+      "150K": {
+        "account_size_usd": 150000.0,
+        "profit_target_usd": 9000.0,
+        "max_loss_limit_usd": 4500.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 2700.0,
+        "eval_fee_onetime_usd": 235.87,
+        "cohort_20_accounts": {
+          "passed_count": 13,
+          "breached_count": 7,
+          "in_progress_count": 0,
+          "pass_rate_pct": 65.0,
+          "median_days_to_pass": 34,
+          "median_trades_to_pass": 119,
+          "total_fees_20_accounts_usd": 4717.4,
+          "total_funded_mll_unlocked_usd": 58500.0,
+          "effective_cost_per_passed_account_usd": 362.88
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 51.14,
+          "eval_breach_rate_pct": 46.53,
+          "median_days_to_pass": 40,
+          "median_trades_to_pass": 136,
+          "expected_eval_cost_per_funded_account_usd": 461.22,
+          "expected_cost_per_1k_funded_mll_usd": 102.49,
+          "funded_stage_first_payout_prob_pct": 57.64,
+          "funded_median_days_to_first_payout": 19,
+          "end_to_end_eval_to_payout_prob_pct": 29.48
+        }
+      }
+    },
+    "INTRADAY_TRAILING": {
+      "50K": {
+        "account_size_usd": 50000.0,
+        "profit_target_usd": 3000.0,
+        "max_loss_limit_usd": 2000.0,
+        "target_to_mll_ratio": 1.5,
+        "soft_dll_usd": 1200.0,
+        "eval_fee_onetime_usd": 99.71,
+        "cohort_20_accounts": {
+          "passed_count": 13,
+          "breached_count": 7,
+          "in_progress_count": 0,
+          "pass_rate_pct": 65.0,
+          "median_days_to_pass": 20,
+          "median_trades_to_pass": 66,
+          "total_fees_20_accounts_usd": 1994.2,
+          "total_funded_mll_unlocked_usd": 26000.0,
+          "effective_cost_per_passed_account_usd": 153.4
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 64.48,
+          "eval_breach_rate_pct": 35.44,
+          "median_days_to_pass": 23,
+          "median_trades_to_pass": 79,
+          "expected_eval_cost_per_funded_account_usd": 154.64,
+          "expected_cost_per_1k_funded_mll_usd": 77.32,
+          "funded_stage_first_payout_prob_pct": 66.45,
+          "funded_median_days_to_first_payout": 20,
+          "end_to_end_eval_to_payout_prob_pct": 42.85
+        }
+      },
+      "100K": {
+        "account_size_usd": 100000.0,
+        "profit_target_usd": 6000.0,
+        "max_loss_limit_usd": 3000.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 1800.0,
+        "eval_fee_onetime_usd": 162.74,
+        "cohort_20_accounts": {
+          "passed_count": 13,
+          "breached_count": 7,
+          "in_progress_count": 0,
+          "pass_rate_pct": 65.0,
+          "median_days_to_pass": 29,
+          "median_trades_to_pass": 97,
+          "total_fees_20_accounts_usd": 3254.8,
+          "total_funded_mll_unlocked_usd": 39000.0,
+          "effective_cost_per_passed_account_usd": 250.37
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 58.92,
+          "eval_breach_rate_pct": 40.11,
+          "median_days_to_pass": 35,
+          "median_trades_to_pass": 117,
+          "expected_eval_cost_per_funded_account_usd": 276.21,
+          "expected_cost_per_1k_funded_mll_usd": 92.07,
+          "funded_stage_first_payout_prob_pct": 65.09,
+          "funded_median_days_to_first_payout": 19,
+          "end_to_end_eval_to_payout_prob_pct": 38.35
+        }
+      },
+      "150K": {
+        "account_size_usd": 150000.0,
+        "profit_target_usd": 9000.0,
+        "max_loss_limit_usd": 4500.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 2700.0,
+        "eval_fee_onetime_usd": 235.87,
+        "cohort_20_accounts": {
+          "passed_count": 12,
+          "breached_count": 8,
+          "in_progress_count": 0,
+          "pass_rate_pct": 60.0,
+          "median_days_to_pass": 32,
+          "median_trades_to_pass": 112,
+          "total_fees_20_accounts_usd": 4717.4,
+          "total_funded_mll_unlocked_usd": 54000.0,
+          "effective_cost_per_passed_account_usd": 393.12
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 47.93,
+          "eval_breach_rate_pct": 50.1,
+          "median_days_to_pass": 39,
+          "median_trades_to_pass": 132,
+          "expected_eval_cost_per_funded_account_usd": 492.11,
+          "expected_cost_per_1k_funded_mll_usd": 109.36,
+          "funded_stage_first_payout_prob_pct": 57.64,
+          "funded_median_days_to_first_payout": 19,
+          "end_to_end_eval_to_payout_prob_pct": 27.63
+        }
+      }
+    }
+  }
+}

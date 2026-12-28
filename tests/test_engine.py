@@ -134,3 +134,27 @@ def test_single_prop_account_guardrails():
     filtered = apply_single_prop_account_guardrails(candidates)
     assert list(filtered["symbol"]) == ["MNQ", "MGC"]
 
+
+def test_lucid_daily_rules_and_soft_dll():
+    from src.instruments import LUCID_DAILY_TIERS
+    from src.lucid_daily_study import simulate_lucid_daily_eval
+
+    tier_50k = LUCID_DAILY_TIERS["50K"]
+    tier_100k = LUCID_DAILY_TIERS["100K"]
+    assert tier_50k.profit_target / tier_50k.max_loss_limit == 1.5
+    assert tier_100k.profit_target / tier_100k.max_loss_limit == 2.0
+
+    # Day 1 makes $2,200 (>50% of $3,000 target!). Consistency expands required target to $4,400!
+    # Day 2 makes $1,000 (total $3,200 >= $3,000, but 2200/3200 = 68.75% > 50%, so must NOT pass yet!)
+    # Day 3 makes $1,300 (total $4,500 -> 2200/4500 = 48.9% <= 50% -> NOW PASSES!)
+    days = [
+        [(2200.0, -100.0, 2250.0)],
+        [(1000.0, -50.0, 1050.0)],
+        [(1300.0, -50.0, 1350.0)],
+    ]
+    res = simulate_lucid_daily_eval(days, tier_50k, drawdown_mode="EOD_TRAILING")
+    assert res["passed"] is True
+    assert res["days"] == 3
+    assert res["consistency_pct"] <= 50.0
+
+

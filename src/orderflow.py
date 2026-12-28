@@ -35,7 +35,10 @@ def _estimate_bvc_buy_sell(
     bar_range = np.maximum(h - l, 1e-9)
     clv = ((c - l) - (h - c)) / bar_range
     dp = c - o
-    sigma_dp = pd.Series(dp).rolling(vol_window, min_periods=5).std().bfill().to_numpy(dtype=float)
+    dp_s = pd.Series(dp)
+    sigma_roll = dp_s.rolling(vol_window, min_periods=5).std()
+    sigma_exp = dp_s.expanding(min_periods=2).std()
+    sigma_dp = sigma_roll.combine_first(sigma_exp).fillna(np.maximum(bar_range[0], 1e-6)).to_numpy(dtype=float)
     sigma_dp = np.maximum(sigma_dp, 1e-9)
     z_score = bvc_w_disp * (dp / sigma_dp) + bvc_w_clv * clv
     buy_ratio = norm.cdf(z_score)
@@ -145,20 +148,24 @@ def compute_orderflow_features(
     out["delta"] = delta
     out["delta_pct"] = np.where(v > 0, delta / v, 0.0)
 
-    # True Range & ATR(14)
+    # Strictly causal True Range & ATR(14) (no backward fill!)
     prev_c = np.roll(c, 1)
     prev_c[0] = o[0]
     tr = np.maximum(h - l, np.maximum(np.abs(h - prev_c), np.abs(l - prev_c)))
-    out["atr_14"] = pd.Series(tr).rolling(14, min_periods=3).mean().bfill().to_numpy(dtype=float)
+    tr_s = pd.Series(tr)
+    out["atr_14"] = tr_s.rolling(14, min_periods=1).mean().to_numpy(dtype=float)
 
-    # Relative Volume vs rolling median (robust to opening auction spikes)
-    med_vol = pd.Series(v).rolling(vol_window, min_periods=5).median().bfill().to_numpy(dtype=float)
+    # Strictly causal Relative Volume vs rolling median
+    v_s = pd.Series(v)
+    med_vol = v_s.rolling(vol_window, min_periods=1).median().to_numpy(dtype=float)
     out["rel_vol"] = v / np.maximum(med_vol, 1.0)
 
-    # Rolling Delta Z-score
+    # Strictly causal Rolling Delta Z-score
     d_series = pd.Series(delta)
-    d_mean = d_series.rolling(vol_window, min_periods=5).mean().fillna(0.0).to_numpy(dtype=float)
-    d_std = d_series.rolling(vol_window, min_periods=5).std().bfill().to_numpy(dtype=float)
+    d_mean = d_series.rolling(vol_window, min_periods=1).mean().fillna(0.0).to_numpy(dtype=float)
+    d_std_roll = d_series.rolling(vol_window, min_periods=5).std()
+    d_std_exp = d_series.expanding(min_periods=2).std()
+    d_std = d_std_roll.combine_first(d_std_exp).fillna(1.0).to_numpy(dtype=float)
     out["delta_z"] = (delta - d_mean) / np.maximum(d_std, 1.0)
 
     # Session Cumulative Volume Delta (CVD)
