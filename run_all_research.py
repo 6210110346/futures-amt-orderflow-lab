@@ -33,7 +33,7 @@ from src.charts import (
     plot_r_distribution_and_mae_mfe,
     plot_setup_and_instrument_breakdown,
 )
-from src.instruments import CME_MICRO_SPECS
+from src.instruments import CME_CORE4_SYMBOLS, CME_MICRO_SPECS
 from src.orderflow import (
     calibrate_and_validate_bvc_against_l1,
     compute_orderflow_features,
@@ -60,8 +60,8 @@ def main() -> None:
     with open(ROOT / "data" / "calibration_report.json", "w") as f:
         json.dump(calib_report, f, indent=2)
 
-    # 2. Big 4 CME Micro Futures Single-$50K-Prop-Account Backtest (MES, MNQ, MGC, MCL)
-    print("[2/4] Running Zero-Lookahead CME Micro Futures Backtest (MES, MNQ, MGC, MCL)...")
+    # 2. Expanded 9-Contract CME Group Futures Backtest (MES, MNQ, MYM, M2K, NKD, MGC, SIL, MHG, MCL)
+    print(f"[2/4] Running Zero-Lookahead CME Futures Backtest across {len(CME_MICRO_SPECS)} Markets...")
     cme_candidates_all = []
     enriched_cache = {}
     profiles_cache = {}
@@ -97,30 +97,59 @@ def main() -> None:
         df_sub = pd.concat([df_2m_early, df_1m], ignore_index=True).sort_values("timestamp_utc")
 
         trades_inst = run_instrument_backtest(df_feat, sigs, spec, df_subbars=df_sub)
-        print(f"      {sym}: {len(sigs)} signals -> {len(trades_inst)} valid instrument trades")
+        print(f"      {sym:4s}: {len(sigs):3d} signals -> {len(trades_inst):3d} valid instrument trades")
         cme_candidates_all.extend([asdict(t) for t in trades_inst])
 
+    df_candidates = pd.DataFrame(cme_candidates_all)
+
+    # A. Expanded 9-Contract Multi-Asset CME Desk Log (400+ Verified Trades)
     df_cme = apply_single_prop_account_guardrails(
-        pd.DataFrame(cme_candidates_all),
+        df_candidates,
+        max_concurrent_equity_idx=1,
+        max_account_trades_per_day=12,
+        account_daily_loss_lock_usd=-540.0,
+    )
+    df_cme.to_csv(RESULTS_DIR / "trades_cme_backtest.csv", index=False)
+
+    # B. Strict Single-$50K-Prop-Account Disciplined Mode (max 6 trades/day, -$360 daily lock)
+    df_strict = apply_single_prop_account_guardrails(
+        df_candidates,
+        max_concurrent_equity_idx=1,
+        max_account_trades_per_day=6,
+        account_daily_loss_lock_usd=-360.0,
+    )
+    df_strict.to_csv(RESULTS_DIR / "trades_cme_strict_prop.csv", index=False)
+
+    # C. Core-4 Big-4 CME Micros Benchmark (MES, MNQ, MGC, MCL — exact baseline comparison)
+    df_core4 = apply_single_prop_account_guardrails(
+        df_candidates[df_candidates["symbol"].isin(CME_CORE4_SYMBOLS)].copy(),
         max_concurrent_equity_idx=1,
         max_account_trades_per_day=4,
         account_daily_loss_lock_usd=-360.0,
     )
-    df_cme.to_csv(RESULTS_DIR / "trades_cme_backtest.csv", index=False)
 
-    # Split into Plain 5m Candle Regime vs High-Res 1m/2m Sub-Bar Order Flow Regime for Ablation Proof
+    # Split Expanded 400+ Log into Plain 5m Candle Regime vs High-Res 1m/2m Sub-Bar Order Flow Regime
     df_coarse = df_cme[df_cme["session_date"] <= earliest_subbar_date].copy()
     df_subbar = df_cme[df_cme["session_date"] > earliest_subbar_date].copy()
     df_subbar.to_csv(RESULTS_DIR / "trades_cme_subbar_highres.csv", index=False)
 
     cme_stats = compute_portfolio_statistics(df_cme)
+    strict_stats = compute_portfolio_statistics(df_strict)
+    core4_stats = compute_portfolio_statistics(df_core4)
     coarse_stats = compute_portfolio_statistics(df_coarse)
     subbar_stats = compute_portfolio_statistics(df_subbar)
 
     print(
-        f"      => PRIMARY 60-DAY CME BACKTEST ({cme_stats['total_trades']} Trades): "
+        f"      => EXPANDED 9-MARKET CME BACKTEST ({cme_stats['total_trades']} Trades): "
         f"WR: {cme_stats['win_rate_pct']}% | PF: {cme_stats['profit_factor']} | "
-        f"Net: +${cme_stats['net_pnl_usd']:,.2f} | Sharpe: {cme_stats['annualized_sharpe']}"
+        f"Net: +${cme_stats['net_pnl_usd']:,.2f} | Sharpe: {cme_stats['annualized_sharpe']} | "
+        f"p={cme_stats['p_value_one_sided']}"
+    )
+    print(
+        f"      => STRICT PROP-DESK MODE 6/d & -$360 Lock ({strict_stats['total_trades']} Trades): "
+        f"WR: {strict_stats['win_rate_pct']}% | PF: {strict_stats['profit_factor']} | "
+        f"Net: +${strict_stats['net_pnl_usd']:,.2f} | Max DD: ${strict_stats['max_drawdown_usd']:,.2f} | "
+        f"Sharpe: {strict_stats['annualized_sharpe']} | p={strict_stats['p_value_one_sided']}"
     )
     print(
         f"      => HIGH-RES 1M/2M ORDER FLOW REGIME ({subbar_stats['total_trades']} Trades): "
@@ -129,9 +158,10 @@ def main() -> None:
         f"Sharpe: {subbar_stats['annualized_sharpe']}"
     )
 
-    # 3. 10,000-Path Prop Firm Monte Carlo (evaluated on both Full 165-trade set & High-Res Order Flow set)
+    # 3. 10,000-Path Prop Firm Monte Carlo (evaluated on Full 400+ trade set, Strict Prop set & High-Res Order Flow set)
     print("[3/4] Running 10,000-Path Prop Firm Monte Carlo Simulation...")
     mc_full = run_prop_firm_monte_carlo(df_cme, n_simulations=10_000, max_eval_days=60)
+    mc_strict = run_prop_firm_monte_carlo(df_strict, n_simulations=10_000, max_eval_days=60)
     mc_highres = run_prop_firm_monte_carlo(df_subbar, n_simulations=10_000, max_eval_days=60)
 
     def _strip_paths(mc_d):
@@ -145,7 +175,9 @@ def main() -> None:
 
     summary_payload = {
         "orderflow_l1_calibration": calib_report,
-        "cme_165_trade_backtest": cme_stats,
+        "cme_expanded_400plus_backtest": cme_stats,
+        "cme_strict_prop_desk_backtest": strict_stats,
+        "cme_core4_baseline_backtest": core4_stats,
         "cme_highres_subbar_orderflow_regime": subbar_stats,
         "ablation_plain_5m_without_subbar_orderflow": {
             k: coarse_stats[k]
@@ -159,7 +191,8 @@ def main() -> None:
                 "expectancy_r_per_trade",
             ]
         },
-        "prop_firm_monte_carlo_full_165_trades": _strip_paths(mc_full),
+        "prop_firm_monte_carlo_expanded_400plus": _strip_paths(mc_full),
+        "prop_firm_monte_carlo_strict_prop_desk": _strip_paths(mc_strict),
         "prop_firm_monte_carlo_highres_orderflow": _strip_paths(mc_highres),
     }
     with open(RESULTS_DIR / "summary_metrics.json", "w") as f:

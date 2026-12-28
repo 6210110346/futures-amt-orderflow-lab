@@ -95,7 +95,90 @@ CME_MICRO_SPECS: Dict[str, FuturesSpec] = {
         ib_end="10:00",
         max_contracts_50k=6,
     ),
+    "MYM": FuturesSpec(
+        symbol="MYM",
+        yahoo_ticker="YM=F",
+        name="Micro E-mini Dow Jones",
+        exchange="CBOT",
+        tick_size=1.00,
+        tick_value=0.50,
+        point_value=0.50,
+        commission_rt=1.24,
+        slippage_ticks=1,
+        profile_bin_ticks=5,      # 5 pt Volume Profile rows
+        rth_start="09:30",
+        rth_end="16:00",
+        ib_end="10:30",
+        max_contracts_50k=10,
+    ),
+    "M2K": FuturesSpec(
+        symbol="M2K",
+        yahoo_ticker="RTY=F",
+        name="Micro E-mini Russell 2000",
+        exchange="CME",
+        tick_size=0.10,
+        tick_value=0.50,
+        point_value=5.00,
+        commission_rt=1.24,
+        slippage_ticks=1,
+        profile_bin_ticks=5,      # 0.50 pt Volume Profile rows
+        rth_start="09:30",
+        rth_end="16:00",
+        ib_end="10:30",
+        max_contracts_50k=8,
+    ),
+    "SIL": FuturesSpec(
+        symbol="SIL",
+        yahoo_ticker="SI=F",
+        name="Micro Silver (1,000 oz)",
+        exchange="COMEX",
+        tick_size=0.005,
+        tick_value=5.00,
+        point_value=1000.00,
+        commission_rt=2.24,
+        slippage_ticks=1,
+        profile_bin_ticks=4,      # $0.02 Volume Profile rows
+        rth_start="08:30",
+        rth_end="15:30",
+        ib_end="09:30",
+        max_contracts_50k=6,
+    ),
+    "MHG": FuturesSpec(
+        symbol="MHG",
+        yahoo_ticker="HG=F",
+        name="Micro Copper (2,500 lbs)",
+        exchange="COMEX",
+        tick_size=0.0005,
+        tick_value=1.25,
+        point_value=2500.00,
+        commission_rt=1.64,
+        slippage_ticks=1,
+        profile_bin_ticks=4,      # $0.0020 Volume Profile rows
+        rth_start="08:30",
+        rth_end="15:30",
+        ib_end="09:30",
+        max_contracts_50k=8,
+    ),
+    "NKD": FuturesSpec(
+        symbol="NKD",
+        yahoo_ticker="NKD=F",
+        name="CME Nikkei 225 USD (Micro-Eq)",
+        exchange="CME",
+        tick_size=5.00,
+        tick_value=2.50,
+        point_value=0.50,
+        commission_rt=1.64,
+        slippage_ticks=1,
+        profile_bin_ticks=4,      # 20 pt Volume Profile rows
+        rth_start="09:30",
+        rth_end="16:00",
+        ib_end="10:30",
+        max_contracts_50k=6,
+    ),
 }
+
+CME_CORE4_SYMBOLS = ("MES", "MNQ", "MGC", "MCL")
+
 
 
 @dataclass(frozen=True)

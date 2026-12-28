@@ -124,7 +124,7 @@ def build_per_tier_cme_trade_logs() -> Tuple[Dict[str, pd.DataFrame], Dict[str, 
         df_full = apply_single_prop_account_guardrails(
             pd.DataFrame(all_candidates),
             max_concurrent_equity_idx=1,
-            max_account_trades_per_day=4,
+            max_account_trades_per_day=6,
             account_daily_loss_lock_usd=-tier.personal_dll_usd,
         )
         df_hr = df_full[df_full["session_date"] > earliest_subbar_date].copy().reset_index(drop=True)

@@ -205,7 +205,9 @@ def plot_amt_volume_profile_anatomy(
 
 def plot_setup_and_instrument_breakdown(stats: Dict, out_path: Path) -> None:
     _apply_dark_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.4))
+    n_syms = len(stats["by_symbol"])
+    fig_w = 15.8 if n_syms > 5 else 13.5
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(fig_w, 5.8), gridspec_kw={"width_ratios": [1.0, 1.35 if n_syms > 5 else 1.0]})
 
     setups = list(stats["by_setup"].keys())
     s_pnl = [stats["by_setup"][k]["net_pnl_usd"] for k in setups]
@@ -223,7 +225,7 @@ def plot_setup_and_instrument_breakdown(stats: Dict, out_path: Path) -> None:
     span1 = max(max(s_pnl), 100.0) - min(min(s_pnl), 0.0)
     for b, pf, wr, cnt in zip(bars1, s_pf, s_wr, s_cnt):
         y = b.get_height()
-        y_txt = y + span1 * 0.03 if y >= 0 else y - span1 * 0.12
+        y_txt = y + span1 * 0.03 if y >= 0 else y - span1 * 0.13
         ax1.text(
             b.get_x() + b.get_width() / 2,
             y_txt,
@@ -233,34 +235,35 @@ def plot_setup_and_instrument_breakdown(stats: Dict, out_path: Path) -> None:
             fontsize=8.5,
             color=TEXT_MAIN,
         )
-    ax1.set_ylim(min(0.0, min(s_pnl) - span1 * 0.22), max(s_pnl) + span1 * 0.25)
+    ax1.set_ylim(min(0.0, min(s_pnl) - span1 * 0.24), max(s_pnl) + span1 * 0.26)
 
-    syms = sorted(stats["by_symbol"].keys())
+    syms = sorted(stats["by_symbol"].keys(), key=lambda k: stats["by_symbol"][k]["net_pnl_usd"], reverse=True)
     m_pnl = [stats["by_symbol"][k]["net_pnl_usd"] for k in syms]
     m_pf = [stats["by_symbol"][k]["profit_factor"] for k in syms]
     m_wr = [stats["by_symbol"][k]["win_rate_pct"] for k in syms]
     m_cnt = [stats["by_symbol"][k]["trades"] for k in syms]
 
     cols2 = [ACCENT_CYAN if v >= 0 else ACCENT_RED for v in m_pnl]
-    bars2 = ax2.bar(syms, m_pnl, color=cols2, alpha=0.88, width=0.52)
+    bars2 = ax2.bar(syms, m_pnl, color=cols2, alpha=0.88, width=0.58)
     ax2.axhline(0, color=TEXT_MUTED, lw=1.0)
-    ax2.set_title("Net Profit & Metrics by CME Micro Contract")
+    ax2.set_title(f"Net Profit & Metrics by CME Futures Contract ({n_syms} Markets)")
     ax2.set_ylabel("Net Profit ($ USD)")
     ax2.grid(True, axis="y")
     span2 = max(max(m_pnl), 100.0) - min(min(m_pnl), 0.0)
     for b, pf, wr, cnt in zip(bars2, m_pf, m_wr, m_cnt):
         y = b.get_height()
-        y_txt = y + span2 * 0.03 if y >= 0 else y - span2 * 0.12
+        y_txt = y + span2 * 0.025 if y >= 0 else y - span2 * 0.14
+        lbl = f"n={cnt}\nPF {pf:.2f}" if n_syms > 5 else f"n={cnt} | WR {wr:.0f}%\nPF {pf:.2f}"
         ax2.text(
             b.get_x() + b.get_width() / 2,
             y_txt,
-            f"n={cnt} | WR {wr:.0f}%\nPF {pf:.2f}",
+            lbl,
             ha="center",
             va="bottom",
-            fontsize=8.2,
+            fontsize=7.6 if n_syms > 5 else 8.2,
             color=TEXT_MAIN,
         )
-    ax2.set_ylim(min(0.0, min(m_pnl) - span2 * 0.22), max(m_pnl) + span2 * 0.25)
+    ax2.set_ylim(min(0.0, min(m_pnl) - span2 * 0.25), max(m_pnl) + span2 * 0.24)
 
     fig.savefig(out_path, dpi=180, bbox_inches="tight")
     plt.close(fig)

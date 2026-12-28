@@ -1,9 +1,10 @@
 """
-Export LucidDaily 50K/100K/150K Study & 165-Trade CME Backtest Journal to Google Sheets.
+Export LucidDaily 50K/100K/150K Study & Expanded 410-Trade CME Backtest Journal to Google Sheets.
 
 Uses `gsheets` CLI with batched requests (`raw-batch` + `batch`) to minimize API calls,
 populate dynamic Google Sheets formulas (`COUNTIFS`, `SUMIF`, `AVERAGEIF`), apply
-institutional dark-header formatting and conditional rules, and embed a native column chart.
+institutional dark-header formatting and conditional rules, and maintain an embedded column chart
+idempotently across re-runs.
 
 Usage:
     python3 src/export_to_gsheets.py --spreadsheet-id <SPREADSHEET_ID>
@@ -13,7 +14,6 @@ import argparse
 import csv
 import json
 import subprocess
-import sys
 import tempfile
 import time
 from pathlib import Path
@@ -21,6 +21,7 @@ from typing import Any, Dict, List
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = ROOT / "results"
+TRADES_TAB_NAME = "CME_Trades_400Plus"
 
 
 def col_letter(idx_zero: int) -> str:
@@ -75,7 +76,6 @@ def load_csv_typed(path: Path) -> List[List[Any]]:
                 elif val in ("True", "False"):
                     typed_row.append(val == "True")
                 else:
-                    # Keep ISO dates/timestamps and strings intact; parse pure numbers
                     try:
                         if "." in val:
                             typed_row.append(float(val))
@@ -87,7 +87,11 @@ def load_csv_typed(path: Path) -> List[List[Any]]:
     return rows
 
 
-def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], n_trades: int) -> List[List[Any]]:
+def build_summary_sheet_rows(
+    summary: Dict[str, Any],
+    trades_header: List[str],
+    trades_data: List[List[Any]],
+) -> tuple[List[List[Any]], List[str], int]:
     """Construct the LucidDaily_Summary dashboard rows with live cross-sheet formulas."""
     rules = summary["lucid_daily_verified_rules_dec2026"]
     micro = summary["per_tier_real_micro_backtest_stats"]
@@ -95,28 +99,38 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
     hr_intra = summary["highres_orderflow_study"]["INTRADAY_TRAILING"]
     full_eod = summary["full_60d_stress_test_study"]["EOD_TRAILING"]
 
-    sym_col = col_letter(trades_header.index("symbol"))
+    sym_idx = trades_header.index("symbol")
+    net_idx = trades_header.index("net_pnl_usd")
+    sym_col = col_letter(sym_idx)
     gross_col = col_letter(trades_header.index("gross_pnl_usd"))
     fees_col = col_letter(trades_header.index("fees_usd"))
-    net_col = col_letter(trades_header.index("net_pnl_usd"))
+    net_col = col_letter(net_idx)
     rmult_col = col_letter(trades_header.index("r_multiple"))
+    n_trades = len(trades_data)
     last_t_row = n_trades + 1
 
+    # Order symbols by total net PnL descending so top performers sit at top of Section 3
+    pnl_by_sym: Dict[str, float] = {}
+    for row in trades_data:
+        s = str(row[sym_idx])
+        pnl_by_sym[s] = pnl_by_sym.get(s, 0.0) + float(row[net_idx])
+    symbols_ordered = sorted(pnl_by_sym.keys(), key=lambda k: pnl_by_sym[k], reverse=True)
+
     rows: List[List[Any]] = []
-    # Row 1: Title Banner
+    # Row 1 (idx 0): Title Banner
     rows.append([
-        "FUTURES AMT & ORDER FLOW LAB — LUCIDDAILY 50K / 100K / 150K & 165-TRADE CME JOURNAL (DEC 2026)"
+        f"FUTURES AMT & ORDER FLOW LAB — LUCIDDAILY 50K / 100K / 150K & {n_trades}-TRADE CME JOURNAL (9 MARKETS)"
     ] + [""] * 13)
-    # Row 2: Subtitle
+    # Row 2 (idx 1): Subtitle
     rows.append([
-        "Zero-Lookahead CME Micro Futures (MES, MNQ, MGC, MCL) | Paired 20-Account Cohort (120 Accounts) + 10,000-Path Monte Carlo | Live Cross-Sheet Formulas"
+        f"Zero-Lookahead CME Futures ({', '.join(symbols_ordered)}) | Paired 20-Account Cohort (120 Accounts) + 10,000-Path MC | Live Cross-Sheet Formulas"
     ] + [""] * 13)
-    # Row 3: Blank spacer
+    # Row 3 (idx 2): Spacer
     rows.append([""] * 14)
 
-    # Row 4: Section 1 Banner
+    # Row 4 (idx 3): Section 1 Banner
     rows.append(["1. LUCIDDAILY 50K vs 100K vs 150K — OFFICIAL RULES & HIGH-RES ORDER FLOW COMPARISON (EOD EVAL MODE)"] + [""] * 13)
-    # Row 5: Table 1 Header
+    # Row 5 (idx 4): Table 1 Header
     rows.append([
         "Tier",
         "Account Size ($)",
@@ -133,7 +147,7 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
         "Expected Cost / $1K MLL ($)",
         "End-to-End Eval->Payout %",
     ])
-    # Rows 6..8: 50K, 100K, 150K
+    # Rows 6..8 (idx 5..7)
     for idx, t in enumerate(["50K", "100K", "150K"]):
         r_num = 6 + idx
         r = rules[t]
@@ -156,12 +170,12 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
             mc["end_to_end_eval_to_payout_prob_pct"] / 100.0,
         ])
 
-    # Row 9: Spacer
+    # Row 9 (idx 8): Spacer
     rows.append([""] * 14)
 
-    # Row 10: Section 2 Banner
+    # Row 10 (idx 9): Section 2 Banner
     rows.append(["2. DRAWDOWN MODE & REGIME SENSITIVITY (EOD vs INTRADAY EVAL + FULL 60D ALL-REGIME STRESS TEST)"] + [""] * 13)
-    # Row 11: Table 2 Header
+    # Row 11 (idx 10): Table 2 Header
     rows.append([
         "Tier",
         "EOD 20-Acct Pass %",
@@ -183,7 +197,7 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
         "100K": "SKIP: 2.0x Dead Zone (Worst $/MLL)",
         "150K": "SCALE UP: Upgrade Only After 5x50K",
     }
-    # Rows 12..14
+    # Rows 12..14 (idx 11..13)
     for idx, t in enumerate(["50K", "100K", "150K"]):
         r_num = 12 + idx
         mc_e = hr_eod[t]["monte_carlo_10k"]
@@ -207,12 +221,14 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
             verdicts[t],
         ])
 
-    # Row 15: Spacer
+    # Row 15 (idx 14): Spacer
     rows.append([""] * 14)
 
-    # Row 16: Section 3 Banner
-    rows.append(["3. LIVE 165-TRADE CME MICRO BACKTEST JOURNAL KPIs (DYNAMICALLY COMPUTED FROM CME_Trades_165 TAB)"] + [""] * 13)
-    # Row 17: Table 3 Header
+    # Row 16 (idx 15): Section 3 Banner
+    rows.append([
+        f"3. LIVE {n_trades}-TRADE CME FUTURES BACKTEST JOURNAL KPIs ({len(symbols_ordered)} MARKETS — DYNAMICALLY COMPUTED FROM {TRADES_TAB_NAME})"
+    ] + [""] * 13)
+    # Row 17 (idx 16): Table 3 Header
     rows.append([
         "Instrument / Scope",
         "Trades",
@@ -229,15 +245,15 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
         "",
         "",
     ])
-    # Row 18: ALL CME (165 Trades)
-    sym_rng = f"CME_Trades_165!${sym_col}$2:${sym_col}${last_t_row}"
-    gross_rng = f"CME_Trades_165!${gross_col}$2:${gross_col}${last_t_row}"
-    fees_rng = f"CME_Trades_165!${fees_col}$2:${fees_col}${last_t_row}"
-    net_rng = f"CME_Trades_165!${net_col}$2:${net_col}${last_t_row}"
-    rmult_rng = f"CME_Trades_165!${rmult_col}$2:${rmult_col}${last_t_row}"
+    # Row 18 (idx 17): ALL CME
+    sym_rng = f"{TRADES_TAB_NAME}!${sym_col}$2:${sym_col}${last_t_row}"
+    gross_rng = f"{TRADES_TAB_NAME}!${gross_col}$2:${gross_col}${last_t_row}"
+    fees_rng = f"{TRADES_TAB_NAME}!${fees_col}$2:${fees_col}${last_t_row}"
+    net_rng = f"{TRADES_TAB_NAME}!${net_col}$2:${net_col}${last_t_row}"
+    rmult_rng = f"{TRADES_TAB_NAME}!${rmult_col}$2:${rmult_col}${last_t_row}"
 
     rows.append([
-        "ALL CME (MES+MNQ+MGC+MCL)",
+        f"ALL CME ({len(symbols_ordered)} MARKETS)",
         f"=COUNTA({sym_rng})",
         f'=COUNTIF({net_rng}, ">0")',
         "=C18/B18",
@@ -252,12 +268,12 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
         "",
         "",
     ])
-    # Rows 19..22: Per instrument
-    for idx, sym in enumerate(["MES", "MNQ", "MGC", "MCL"]):
+    # Rows 19..18+len(symbols)
+    for idx, sym in enumerate(symbols_ordered):
         r_num = 19 + idx
         rows.append([
             sym,
-            f'=COUNTIF({sym_rng}, A{r_num})',
+            f"=COUNTIF({sym_rng}, A{r_num})",
             f'=COUNTIFS({sym_rng}, A{r_num}, {net_rng}, ">0")',
             f"=C{r_num}/B{r_num}",
             f"=SUMIF({sym_rng}, A{r_num}, {gross_rng})",
@@ -272,19 +288,18 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
             "",
         ])
 
-    # Row 23: Spacer
+    # Spacer
     rows.append([""] * 14)
 
-    # Row 24: Chart Data Helper Table (referenced by embedded Google Sheets Column Chart)
+    # Section 4: Chart Data Helper Table (0-based row index = sec4_banner_idx)
+    sec4_banner_idx = len(rows)
     rows.append(["4. CHART SERIES — LUCIDDAILY PASS & PAYOUT PROBABILITIES (HIGH-RES 1M/2M ORDER FLOW)"] + [""] * 13)
-    # Row 25: Chart Header
     rows.append([
         "Account Tier",
         "EOD Eval Pass % (10k MC)",
         "Intraday Eval Pass % (10k MC)",
         "End-to-End Eval->Payout %",
     ] + [""] * 10)
-    # Rows 26..28: Reference exact summary rows
     for idx, t in enumerate(["50K", "100K", "150K"]):
         r1 = 6 + idx
         r2 = 12 + idx
@@ -295,7 +310,7 @@ def build_summary_sheet_rows(summary: Dict[str, Any], trades_header: List[str], 
             f"=N{r1}",
         ] + [""] * 10)
 
-    return rows
+    return rows, symbols_ordered, sec4_banner_idx
 
 
 def cell_format_req(
@@ -470,16 +485,27 @@ def export_workbook(spreadsheet_id: str) -> None:
     intra_rows = load_csv_typed(RESULTS_DIR / "lucid_daily_20_accounts_intraday.csv")
     trades_rows = load_csv_typed(RESULTS_DIR / "trades_cme_backtest.csv")
 
-    summary_rows = build_summary_sheet_rows(summary, trades_rows[0], len(trades_rows) - 1)
+    summary_rows, symbols_ordered, sec4_banner_idx = build_summary_sheet_rows(
+        summary, trades_rows[0], trades_rows[1:]
+    )
+    sec3_end_row = 18 + len(symbols_ordered)  # exclusive 0-based end index
+    chart_hdr_idx = sec4_banner_idx + 1
+    chart_end_idx = chart_hdr_idx + 4  # header + 3 tiers
+    chart_anchor_idx = chart_end_idx + 1
 
-    # 2. Discover current tabs so script is safe/idempotent
-    print("[1/4] Inspecting existing spreadsheet tabs...", flush=True)
-    existing_raw = run_gsheets(["readonly", "list-sheets", spreadsheet_id, "--json"])
-    existing_sheets = json.loads(existing_raw)
-    if isinstance(existing_sheets, dict) and "sheets" in existing_sheets:
-        existing_sheets = existing_sheets["sheets"]
+    # 2. Discover current tabs & existing charts via readonly info
+    print("[1/4] Inspecting existing spreadsheet tabs & charts...", flush=True)
+    info_raw = run_gsheets(["readonly", "info", spreadsheet_id, "--json"])
+    info_doc = json.loads(info_raw)
+    existing_sheets = info_doc.get("sheets", [])
+    if not existing_sheets:
+        existing_raw = run_gsheets(["readonly", "list-sheets", spreadsheet_id, "--json"])
+        existing_sheets = json.loads(existing_raw)
+        if isinstance(existing_sheets, dict) and "sheets" in existing_sheets:
+            existing_sheets = existing_sheets["sheets"]
 
     by_title: Dict[str, int] = {}
+    existing_chart_ids: List[int] = []
     first_sheet_id = 0
     for idx, sh in enumerate(existing_sheets):
         props = sh.get("properties", sh)
@@ -488,32 +514,48 @@ def export_workbook(spreadsheet_id: str) -> None:
         if idx == 0:
             first_sheet_id = sid
         by_title[title] = sid
+        for ch in sh.get("charts", []):
+            cid = ch.get("chartId")
+            if cid is not None:
+                existing_chart_ids.append(cid)
 
     summary_sid = by_title.get("LucidDaily_Summary", first_sheet_id)
     eod_sid = by_title.get("LucidDaily_20Accts_EOD", 101)
     intra_sid = by_title.get("LucidDaily_20Accts_Intraday", 102)
-    trades_sid = by_title.get("CME_Trades_165", 103)
+    trades_sid = by_title.get(TRADES_TAB_NAME, by_title.get("CME_Trades_165", 103))
 
     struct_reqs: List[Dict[str, Any]] = []
-    # Rename first tab to LucidDaily_Summary if needed and configure grid
     struct_reqs.append({
         "updateSheetProperties": {
             "properties": {
                 "sheetId": summary_sid,
                 "title": "LucidDaily_Summary",
-                "gridProperties": {"rowCount": 55, "columnCount": 16, "frozenRowCount": 2},
+                "gridProperties": {"rowCount": max(65, chart_anchor_idx + 25), "columnCount": 16, "frozenRowCount": 2},
                 "tabColor": rgb("#0EA5E9"),
             },
             "fields": "title,gridProperties.rowCount,gridProperties.columnCount,gridProperties.frozenRowCount,tabColor",
         }
     })
+    # Unmerge any stale merges on Summary before rewriting
+    struct_reqs.append({
+        "unmergeCells": {
+            "range": {
+                "sheetId": summary_sid,
+                "startRowIndex": 0,
+                "endRowIndex": 45,
+                "startColumnIndex": 0,
+                "endColumnIndex": 15,
+            }
+        }
+    })
 
-    for title, sid, nrows, ncols, color_hex in [
-        ("LucidDaily_20Accts_EOD", eod_sid, max(80, len(eod_rows) + 10), len(eod_rows[0]) + 2, "#10B981"),
-        ("LucidDaily_20Accts_Intraday", intra_sid, max(80, len(intra_rows) + 10), len(intra_rows[0]) + 2, "#F59E0B"),
-        ("CME_Trades_165", trades_sid, max(200, len(trades_rows) + 20), len(trades_rows[0]) + 2, "#6366F1"),
+    for title, old_alias, sid, nrows, ncols, color_hex in [
+        ("LucidDaily_20Accts_EOD", None, eod_sid, max(80, len(eod_rows) + 10), len(eod_rows[0]) + 2, "#10B981"),
+        ("LucidDaily_20Accts_Intraday", None, intra_sid, max(80, len(intra_rows) + 10), len(intra_rows[0]) + 2, "#F59E0B"),
+        (TRADES_TAB_NAME, "CME_Trades_165", trades_sid, max(500, len(trades_rows) + 25), len(trades_rows[0]) + 2, "#6366F1"),
     ]:
-        if title not in by_title:
+        exists = title in by_title or (old_alias is not None and old_alias in by_title)
+        if not exists:
             struct_reqs.append({
                 "addSheet": {
                     "properties": {
@@ -524,32 +566,46 @@ def export_workbook(spreadsheet_id: str) -> None:
                     }
                 }
             })
+        else:
+            struct_reqs.append({
+                "updateSheetProperties": {
+                    "properties": {
+                        "sheetId": sid,
+                        "title": title,
+                        "gridProperties": {"rowCount": nrows, "columnCount": ncols, "frozenRowCount": 1},
+                        "tabColor": rgb(color_hex),
+                    },
+                    "fields": "title,gridProperties.rowCount,gridProperties.columnCount,gridProperties.frozenRowCount,tabColor",
+                }
+            })
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
 
-        print("[2/4] Creating/configuring 4 workbook tabs via single raw-batch...", flush=True)
+        print("[2/4] Configuring 4 workbook tabs via single raw-batch...", flush=True)
         struct_file = tmp / "struct.json"
         struct_file.write_text(json.dumps({"requests": struct_reqs}), encoding="utf-8")
         run_gsheets(["mutate", "raw-batch", spreadsheet_id, "-f", str(struct_file)])
 
-        print("[3/4] Writing all data & live formulas across 4 tabs via single batch...", flush=True)
+        print(f"[3/4] Writing all data ({len(trades_rows)-1} CME trades + 120 Lucid accounts) & live formulas...", flush=True)
         batch_ops = [
             {"op": "write", "range": "LucidDaily_Summary!A1", "data": summary_rows},
             {"op": "write", "range": "LucidDaily_20Accts_EOD!A1", "data": eod_rows},
             {"op": "write", "range": "LucidDaily_20Accts_Intraday!A1", "data": intra_rows},
-            {"op": "write", "range": "CME_Trades_165!A1", "data": trades_rows},
+            {"op": "write", "range": f"{TRADES_TAB_NAME}!A1", "data": trades_rows},
         ]
         batch_file = tmp / "values_batch.json"
         batch_file.write_text(json.dumps(batch_ops), encoding="utf-8")
         run_gsheets(["mutate", "batch", spreadsheet_id, "-f", str(batch_file)])
 
-        print("[4/4] Applying institutional styling, number formats, conditional rules & embedded chart...", flush=True)
+        print("[4/4] Applying institutional styling, number formats, conditional rules & chart...", flush=True)
         style_reqs: List[Dict[str, Any]] = []
 
-        # --- Tab 1: LucidDaily_Summary styling ---
+        # Reset summary body background cleanly before re-applying highlights
+        style_reqs.append(cell_format_req(summary_sid, 0, chart_end_idx + 2, 0, 14, bg_hex="#FFFFFF", fg_hex="#0F172A", bold=False, font_size=10))
+
         # Merge title/subtitle/section banners
-        for row_idx, end_col in [(0, 14), (1, 14), (3, 14), (9, 14), (15, 10), (23, 6)]:
+        for row_idx, end_col in [(0, 14), (1, 14), (3, 14), (9, 14), (15, 10), (sec4_banner_idx, 6)]:
             style_reqs.append({
                 "mergeCells": {
                     "range": {
@@ -568,14 +624,14 @@ def export_workbook(spreadsheet_id: str) -> None:
         style_reqs.append(cell_format_req(summary_sid, 1, 2, 0, 14, bg_hex="#1E293B", fg_hex="#CBD5E1", bold=False, font_size=10, h_align="LEFT"))
 
         # Section headers
-        for s_row, e_col in [(3, 14), (9, 14), (15, 10), (23, 6)]:
+        for s_row, e_col in [(3, 14), (9, 14), (15, 10), (sec4_banner_idx, 6)]:
             style_reqs.append(cell_format_req(summary_sid, s_row, s_row + 1, 0, e_col, bg_hex="#E0F2FE", fg_hex="#0C4A6E", bold=True, font_size=10, h_align="LEFT"))
 
         # Table headers (dark slate)
-        for h_row, e_col in [(4, 14), (10, 14), (16, 10), (24, 4)]:
+        for h_row, e_col in [(4, 14), (10, 14), (16, 10), (chart_hdr_idx, 4)]:
             style_reqs.append(cell_format_req(summary_sid, h_row, h_row + 1, 0, e_col, bg_hex="#1E293B", fg_hex="#F8FAFC", bold=True, font_size=9, h_align="CENTER", wrap=True))
 
-        # Highlight 50K Winner row (row 5 & row 11) soft emerald, 100K Dead Zone (row 6 & row 12) soft amber/rose
+        # Highlight 50K Winner row & 100K Dead Zone
         style_reqs.append(cell_format_req(summary_sid, 5, 6, 0, 14, bg_hex="#ECFDF5", bold=True))
         style_reqs.append(cell_format_req(summary_sid, 6, 7, 0, 14, bg_hex="#FEF2F2"))
         style_reqs.append(cell_format_req(summary_sid, 7, 8, 0, 14, bg_hex="#F8FAFC"))
@@ -604,117 +660,115 @@ def export_workbook(spreadsheet_id: str) -> None:
         style_reqs.append(cell_format_req(summary_sid, 11, 14, 9, 10, num_type="CURRENCY", num_pattern="$#,##0.00", h_align="RIGHT"))
         style_reqs.append(cell_format_req(summary_sid, 11, 14, 10, 13, num_type="NUMBER", num_pattern="0.00", h_align="RIGHT"))
 
-        # Number formatting for Table 3 (rows 17..22)
-        style_reqs.append(cell_format_req(summary_sid, 17, 22, 1, 3, num_type="NUMBER", num_pattern="#,##0", h_align="CENTER"))
-        style_reqs.append(cell_format_req(summary_sid, 17, 22, 3, 4, num_type="PERCENT", num_pattern="0.0%", h_align="RIGHT"))
-        style_reqs.append(cell_format_req(summary_sid, 17, 22, 4, 7, num_type="CURRENCY", num_pattern="$#,##0.00", h_align="RIGHT"))
-        style_reqs.append(cell_format_req(summary_sid, 17, 22, 7, 9, num_type="NUMBER", num_pattern="0.00", h_align="RIGHT"))
-        style_reqs.append(cell_format_req(summary_sid, 17, 22, 9, 10, num_type="CURRENCY", num_pattern="$#,##0.00", h_align="RIGHT"))
+        # Number formatting for Table 3 (rows 17..sec3_end_row)
+        style_reqs.append(cell_format_req(summary_sid, 17, sec3_end_row, 1, 3, num_type="NUMBER", num_pattern="#,##0", h_align="CENTER"))
+        style_reqs.append(cell_format_req(summary_sid, 17, sec3_end_row, 3, 4, num_type="PERCENT", num_pattern="0.0%", h_align="RIGHT"))
+        style_reqs.append(cell_format_req(summary_sid, 17, sec3_end_row, 4, 7, num_type="CURRENCY", num_pattern="$#,##0.00", h_align="RIGHT"))
+        style_reqs.append(cell_format_req(summary_sid, 17, sec3_end_row, 7, 9, num_type="NUMBER", num_pattern="0.00", h_align="RIGHT"))
+        style_reqs.append(cell_format_req(summary_sid, 17, sec3_end_row, 9, 10, num_type="CURRENCY", num_pattern="$#,##0.00", h_align="RIGHT"))
 
-        # Number formatting for Table 4 chart source (rows 25..28)
-        style_reqs.append(cell_format_req(summary_sid, 25, 28, 1, 4, num_type="PERCENT", num_pattern="0.0%", h_align="RIGHT"))
+        # Number formatting for Table 4 chart source
+        style_reqs.append(cell_format_req(summary_sid, chart_hdr_idx + 1, chart_end_idx, 1, 4, num_type="PERCENT", num_pattern="0.0%", h_align="RIGHT"))
 
         # Borders around all 4 summary tables
         style_reqs.append(borders_req(summary_sid, 4, 8, 0, 14))
         style_reqs.append(borders_req(summary_sid, 10, 14, 0, 14))
-        style_reqs.append(borders_req(summary_sid, 16, 22, 0, 10))
-        style_reqs.append(borders_req(summary_sid, 24, 28, 0, 4))
+        style_reqs.append(borders_req(summary_sid, 16, sec3_end_row, 0, 10))
+        style_reqs.append(borders_req(summary_sid, chart_hdr_idx, chart_end_idx, 0, 4))
 
-        # Native Google Sheets Column Chart embedded cleanly below Section 4 (row 29, col 0)
-        style_reqs.append({
-            "addChart": {
-                "chart": {
-                    "spec": {
-                        "title": "LucidDaily 50K vs 100K vs 150K — Eval Pass & End-to-End Payout Probability (10,000-Path MC)",
-                        "basicChart": {
-                            "chartType": "COLUMN",
-                            "legendPosition": "BOTTOM_LEGEND",
-                            "headerCount": 1,
-                            "axis": [
-                                {"position": "BOTTOM_AXIS", "title": "LucidDaily Account Tier"},
-                                {"position": "LEFT_AXIS", "title": "Probability (%)"},
-                            ],
-                            "domains": [{
-                                "domain": {
-                                    "sourceRange": {
-                                        "sources": [{
-                                            "sheetId": summary_sid,
-                                            "startRowIndex": 24,
-                                            "endRowIndex": 28,
-                                            "startColumnIndex": 0,
-                                            "endColumnIndex": 1,
-                                        }]
-                                    }
-                                }
-                            }],
-                            "series": [
-                                {
-                                    "series": {
-                                        "sourceRange": {
-                                            "sources": [{
-                                                "sheetId": summary_sid,
-                                                "startRowIndex": 24,
-                                                "endRowIndex": 28,
-                                                "startColumnIndex": 1,
-                                                "endColumnIndex": 2,
-                                            }]
-                                        }
-                                    },
-                                    "targetAxis": "LEFT_AXIS",
-                                    "color": rgb("#10B981"),
-                                },
-                                {
-                                    "series": {
-                                        "sourceRange": {
-                                            "sources": [{
-                                                "sheetId": summary_sid,
-                                                "startRowIndex": 24,
-                                                "endRowIndex": 28,
-                                                "startColumnIndex": 2,
-                                                "endColumnIndex": 3,
-                                            }]
-                                        }
-                                    },
-                                    "targetAxis": "LEFT_AXIS",
-                                    "color": rgb("#F59E0B"),
-                                },
-                                {
-                                    "series": {
-                                        "sourceRange": {
-                                            "sources": [{
-                                                "sheetId": summary_sid,
-                                                "startRowIndex": 24,
-                                                "endRowIndex": 28,
-                                                "startColumnIndex": 3,
-                                                "endColumnIndex": 4,
-                                            }]
-                                        }
-                                    },
-                                    "targetAxis": "LEFT_AXIS",
-                                    "color": rgb("#0EA5E9"),
-                                },
-                            ],
-                        },
-                    },
-                    "position": {
-                        "overlayPosition": {
-                            "anchorCell": {"sheetId": summary_sid, "rowIndex": 29, "columnIndex": 0},
-                            "widthPixels": 760,
-                            "heightPixels": 340,
+        # Chart spec (update existing chart in-place if present, else add new)
+        chart_spec = {
+            "title": "LucidDaily 50K vs 100K vs 150K — Eval Pass & End-to-End Payout Probability (10,000-Path MC)",
+            "basicChart": {
+                "chartType": "COLUMN",
+                "legendPosition": "BOTTOM_LEGEND",
+                "headerCount": 1,
+                "axis": [
+                    {"position": "BOTTOM_AXIS", "title": "LucidDaily Account Tier"},
+                    {"position": "LEFT_AXIS", "title": "Probability (%)"},
+                ],
+                "domains": [{
+                    "domain": {
+                        "sourceRange": {
+                            "sources": [{
+                                "sheetId": summary_sid,
+                                "startRowIndex": chart_hdr_idx,
+                                "endRowIndex": chart_end_idx,
+                                "startColumnIndex": 0,
+                                "endColumnIndex": 1,
+                            }]
                         }
+                    }
+                }],
+                "series": [
+                    {
+                        "series": {
+                            "sourceRange": {
+                                "sources": [{
+                                    "sheetId": summary_sid,
+                                    "startRowIndex": chart_hdr_idx,
+                                    "endRowIndex": chart_end_idx,
+                                    "startColumnIndex": 1,
+                                    "endColumnIndex": 2,
+                                }]
+                            }
+                        },
+                        "targetAxis": "LEFT_AXIS",
+                        "color": rgb("#10B981"),
                     },
-                }
+                    {
+                        "series": {
+                            "sourceRange": {
+                                "sources": [{
+                                    "sheetId": summary_sid,
+                                    "startRowIndex": chart_hdr_idx,
+                                    "endRowIndex": chart_end_idx,
+                                    "startColumnIndex": 2,
+                                    "endColumnIndex": 3,
+                                }]
+                            }
+                        },
+                        "targetAxis": "LEFT_AXIS",
+                        "color": rgb("#F59E0B"),
+                    },
+                    {
+                        "series": {
+                            "sourceRange": {
+                                "sources": [{
+                                    "sheetId": summary_sid,
+                                    "startRowIndex": chart_hdr_idx,
+                                    "endRowIndex": chart_end_idx,
+                                    "startColumnIndex": 3,
+                                    "endColumnIndex": 4,
+                                }]
+                            }
+                        },
+                        "targetAxis": "LEFT_AXIS",
+                        "color": rgb("#0EA5E9"),
+                    },
+                ],
+            },
+        }
+        chart_pos = {
+            "overlayPosition": {
+                "anchorCell": {"sheetId": summary_sid, "rowIndex": chart_anchor_idx, "columnIndex": 0},
+                "widthPixels": 760,
+                "heightPixels": 340,
             }
-        })
+        }
+        if existing_chart_ids:
+            cid = existing_chart_ids[0]
+            style_reqs.append({"updateChartSpec": {"chartId": cid, "spec": chart_spec}})
+            style_reqs.append({"updateEmbeddedObjectPosition": {"objectId": cid, "newPosition": chart_pos, "fields": "*"}})
+        else:
+            style_reqs.append({"addChart": {"chart": {"spec": chart_spec, "position": chart_pos}}})
 
         # --- Tabs 2 & 3: LucidDaily_20Accts_EOD & Intraday ---
         for sid, n_rows in [(eod_sid, len(eod_rows)), (intra_sid, len(intra_rows))]:
             style_reqs.append(cell_format_req(sid, 0, 1, 0, 15, bg_hex="#0F172A", fg_hex="#FFFFFF", bold=True, font_size=9, h_align="CENTER", wrap=True))
-            # Currency cols: final_pnl(8), max_dd(9), best_day(11), eval_fee(13), funded_mll(14)
             style_reqs.append(cell_format_req(sid, 1, n_rows, 8, 10, num_type="CURRENCY", num_pattern="$#,##0.00", h_align="RIGHT"))
             style_reqs.append(cell_format_req(sid, 1, n_rows, 11, 12, num_type="CURRENCY", num_pattern="$#,##0.00", h_align="RIGHT"))
             style_reqs.append(cell_format_req(sid, 1, n_rows, 13, 15, num_type="CURRENCY", num_pattern="$#,##0.00", h_align="RIGHT"))
-            # Conditional formatting on Outcome col (index 5) and Final PnL col (index 8)
             style_reqs.append(cond_text_rule(sid, 1, n_rows, 5, 6, "PASSED", "#D1FAE5", "#065F46"))
             style_reqs.append(cond_text_rule(sid, 1, n_rows, 5, 6, "BREACHED", "#FEE2E2", "#991B1B"))
             style_reqs.append(cond_text_rule(sid, 1, n_rows, 5, 6, "IN_PROGRESS", "#FEF3C7", "#92400E"))
@@ -727,11 +781,10 @@ def export_workbook(spreadsheet_id: str) -> None:
                 }
             })
 
-        # --- Tab 4: CME_Trades_165 ---
+        # --- Tab 4: CME_Trades_400Plus ---
         n_t = len(trades_rows)
         n_tc = len(trades_rows[0])
         net_idx = trades_rows[0].index("net_pnl_usd")
-        gross_idx = trades_rows[0].index("gross_pnl_usd")
         risk_idx = trades_rows[0].index("initial_risk_usd")
         mae_idx = trades_rows[0].index("mae_usd")
         mfe_idx = trades_rows[0].index("mfe_usd")

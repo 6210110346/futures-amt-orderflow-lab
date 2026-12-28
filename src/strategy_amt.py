@@ -127,7 +127,7 @@ def generate_amt_orderflow_signals(
         if not (entry_start <= hhmm[i] <= entry_cutoff):
             continue
         # Filter low-liquidity NY lunch chop (12:00-13:10 ET) on US Equity Index Futures
-        if skip_ny_lunch and symbol in ("MES", "MNQ") and ("12:00" <= hhmm[i] <= "13:10"):
+        if skip_ny_lunch and symbol in ("MES", "MNQ", "MYM", "M2K") and ("12:00" <= hhmm[i] <= "13:10"):
             continue
         if np.isnan(p_vah[i]) or np.isnan(vwap[i]) or atr[i] <= 0:
             continue
