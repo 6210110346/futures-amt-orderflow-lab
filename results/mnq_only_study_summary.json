@@ -1,0 +1,939 @@
+{
+  "dataset_summary": {
+    "source": "Dukascopy USATECHIDXUSD 1m aggregated to 5m + 1m Sub-Bar Order Flow (validated r=0.99421 vs CME NQ=F)",
+    "date_range_ny": "2024-08-27 20:00:00-04:00 -> 2026-12-24 13:10:00-05:00",
+    "n_1m_bars": 536509,
+    "n_5m_bars": 107368,
+    "active_calendar_days": 510
+  },
+  "mnq_generic_all3setups_by_tier": {
+    "50K": {
+      "total_trades": 418,
+      "trading_sessions_active": 308,
+      "win_rate_pct": 43.54,
+      "tp1_scaleout_hit_rate_pct": 39.0,
+      "net_pnl_usd": -4159.12,
+      "gross_profit_usd": 33959.2,
+      "gross_loss_usd": -38118.32,
+      "total_fees_paid_usd": 884.12,
+      "profit_factor": 0.89,
+      "payoff_ratio": 1.16,
+      "avg_win_usd": 186.59,
+      "avg_loss_usd": -161.52,
+      "expectancy_usd_per_trade": -9.95,
+      "expectancy_r_per_trade": -0.054,
+      "max_drawdown_usd": -5268.56,
+      "return_to_max_dd_ratio": -0.79,
+      "annualized_sharpe": -0.95,
+      "annualized_sortino": -1.03,
+      "van_tharp_sqn": -0.91,
+      "t_statistic": -0.911,
+      "p_value_one_sided": 1.0,
+      "max_consecutive_wins": 8,
+      "max_consecutive_losses": 8,
+      "walk_forward_split": {
+        "in_sample_first_half": {
+          "trades": 209,
+          "win_rate_pct": 43.54,
+          "tp1_hit_rate_pct": 40.19,
+          "net_pnl_usd": -2283.0,
+          "profit_factor": 0.88,
+          "expectancy_usd": -10.92,
+          "expectancy_r": -0.068
+        },
+        "out_of_sample_second_half": {
+          "trades": 209,
+          "win_rate_pct": 43.54,
+          "tp1_hit_rate_pct": 37.8,
+          "net_pnl_usd": -1876.12,
+          "profit_factor": 0.9,
+          "expectancy_usd": -8.98,
+          "expectancy_r": -0.04
+        }
+      },
+      "by_setup": {
+        "80P_VA_ROTATION": {
+          "trades": 30,
+          "win_rate_pct": 36.67,
+          "tp1_hit_rate_pct": 33.33,
+          "net_pnl_usd": -759.7,
+          "profit_factor": 0.75,
+          "expectancy_usd": -25.32,
+          "expectancy_r": -0.144
+        },
+        "FAILED_AUCTION_ABSORPTION": {
+          "trades": 214,
+          "win_rate_pct": 41.12,
+          "tp1_hit_rate_pct": 36.45,
+          "net_pnl_usd": -5326.14,
+          "profit_factor": 0.74,
+          "expectancy_usd": -24.89,
+          "expectancy_r": -0.136
+        },
+        "IMBALANCE_BREAKOUT_DRIVE": {
+          "trades": 174,
+          "win_rate_pct": 47.7,
+          "tp1_hit_rate_pct": 43.1,
+          "net_pnl_usd": 1926.72,
+          "profit_factor": 1.14,
+          "expectancy_usd": 11.07,
+          "expectancy_r": 0.062
+        }
+      },
+      "by_symbol": {
+        "MNQ": {
+          "trades": 418,
+          "win_rate_pct": 43.54,
+          "tp1_hit_rate_pct": 39.0,
+          "net_pnl_usd": -4159.12,
+          "profit_factor": 0.89,
+          "expectancy_usd": -9.95,
+          "expectancy_r": -0.054
+        }
+      },
+      "pct_trades_50_50_scaleout": 45.0,
+      "avg_micros": 1.71
+    },
+    "100K": {
+      "total_trades": 432,
+      "trading_sessions_active": 320,
+      "win_rate_pct": 43.98,
+      "tp1_scaleout_hit_rate_pct": 39.12,
+      "net_pnl_usd": -4161.88,
+      "gross_profit_usd": 52627.2,
+      "gross_loss_usd": -56789.08,
+      "total_fees_paid_usd": 1316.88,
+      "profit_factor": 0.93,
+      "payoff_ratio": 1.18,
+      "avg_win_usd": 276.99,
+      "avg_loss_usd": -234.67,
+      "expectancy_usd_per_trade": -9.63,
+      "expectancy_r_per_trade": -0.028,
+      "max_drawdown_usd": -7326.94,
+      "return_to_max_dd_ratio": -0.57,
+      "annualized_sharpe": -0.64,
+      "annualized_sortino": -0.68,
+      "van_tharp_sqn": -0.48,
+      "t_statistic": -0.477,
+      "p_value_one_sided": 1.0,
+      "max_consecutive_wins": 8,
+      "max_consecutive_losses": 8,
+      "walk_forward_split": {
+        "in_sample_first_half": {
+          "trades": 216,
+          "win_rate_pct": 43.52,
+          "tp1_hit_rate_pct": 39.81,
+          "net_pnl_usd": -4673.16,
+          "profit_factor": 0.84,
+          "expectancy_usd": -21.64,
+          "expectancy_r": -0.067
+        },
+        "out_of_sample_second_half": {
+          "trades": 216,
+          "win_rate_pct": 44.44,
+          "tp1_hit_rate_pct": 38.43,
+          "net_pnl_usd": 511.28,
+          "profit_factor": 1.02,
+          "expectancy_usd": 2.37,
+          "expectancy_r": 0.012
+        }
+      },
+      "by_setup": {
+        "80P_VA_ROTATION": {
+          "trades": 30,
+          "win_rate_pct": 36.67,
+          "tp1_hit_rate_pct": 33.33,
+          "net_pnl_usd": -1290.2,
+          "profit_factor": 0.71,
+          "expectancy_usd": -43.01,
+          "expectancy_r": -0.165
+        },
+        "FAILED_AUCTION_ABSORPTION": {
+          "trades": 221,
+          "win_rate_pct": 40.72,
+          "tp1_hit_rate_pct": 35.75,
+          "net_pnl_usd": -7312.18,
+          "profit_factor": 0.76,
+          "expectancy_usd": -33.09,
+          "expectancy_r": -0.142
+        },
+        "IMBALANCE_BREAKOUT_DRIVE": {
+          "trades": 181,
+          "win_rate_pct": 49.17,
+          "tp1_hit_rate_pct": 44.2,
+          "net_pnl_usd": 4440.5,
+          "profit_factor": 1.21,
+          "expectancy_usd": 24.53,
+          "expectancy_r": 0.135
+        }
+      },
+      "by_symbol": {
+        "MNQ": {
+          "trades": 432,
+          "win_rate_pct": 43.98,
+          "tp1_hit_rate_pct": 39.12,
+          "net_pnl_usd": -4161.88,
+          "profit_factor": 0.93,
+          "expectancy_usd": -9.63,
+          "expectancy_r": -0.028
+        }
+      },
+      "pct_trades_50_50_scaleout": 71.1,
+      "avg_micros": 2.46
+    },
+    "150K": {
+      "total_trades": 435,
+      "trading_sessions_active": 321,
+      "win_rate_pct": 44.37,
+      "tp1_scaleout_hit_rate_pct": 39.54,
+      "net_pnl_usd": -1444.06,
+      "gross_profit_usd": 84884.72,
+      "gross_loss_usd": -86328.78,
+      "total_fees_paid_usd": 2007.56,
+      "profit_factor": 0.98,
+      "payoff_ratio": 1.23,
+      "avg_win_usd": 439.82,
+      "avg_loss_usd": -356.73,
+      "expectancy_usd_per_trade": -3.32,
+      "expectancy_r_per_trade": -0.009,
+      "max_drawdown_usd": -8609.44,
+      "return_to_max_dd_ratio": -0.17,
+      "annualized_sharpe": -0.14,
+      "annualized_sortino": -0.15,
+      "van_tharp_sqn": -0.16,
+      "t_statistic": -0.159,
+      "p_value_one_sided": 1.0,
+      "max_consecutive_wins": 8,
+      "max_consecutive_losses": 8,
+      "walk_forward_split": {
+        "in_sample_first_half": {
+          "trades": 217,
+          "win_rate_pct": 43.78,
+          "tp1_hit_rate_pct": 40.09,
+          "net_pnl_usd": -4542.74,
+          "profit_factor": 0.9,
+          "expectancy_usd": -20.93,
+          "expectancy_r": -0.049
+        },
+        "out_of_sample_second_half": {
+          "trades": 218,
+          "win_rate_pct": 44.95,
+          "tp1_hit_rate_pct": 38.99,
+          "net_pnl_usd": 3098.68,
+          "profit_factor": 1.07,
+          "expectancy_usd": 14.21,
+          "expectancy_r": 0.03
+        }
+      },
+      "by_setup": {
+        "80P_VA_ROTATION": {
+          "trades": 31,
+          "win_rate_pct": 38.71,
+          "tp1_hit_rate_pct": 32.26,
+          "net_pnl_usd": -1309.02,
+          "profit_factor": 0.8,
+          "expectancy_usd": -42.23,
+          "expectancy_r": -0.133
+        },
+        "FAILED_AUCTION_ABSORPTION": {
+          "trades": 221,
+          "win_rate_pct": 41.18,
+          "tp1_hit_rate_pct": 36.2,
+          "net_pnl_usd": -10255.68,
+          "profit_factor": 0.78,
+          "expectancy_usd": -46.41,
+          "expectancy_r": -0.129
+        },
+        "IMBALANCE_BREAKOUT_DRIVE": {
+          "trades": 183,
+          "win_rate_pct": 49.18,
+          "tp1_hit_rate_pct": 44.81,
+          "net_pnl_usd": 10120.64,
+          "profit_factor": 1.31,
+          "expectancy_usd": 55.3,
+          "expectancy_r": 0.156
+        }
+      },
+      "by_symbol": {
+        "MNQ": {
+          "trades": 435,
+          "win_rate_pct": 44.37,
+          "tp1_hit_rate_pct": 39.54,
+          "net_pnl_usd": -1444.06,
+          "profit_factor": 0.98,
+          "expectancy_usd": -3.32,
+          "expectancy_r": -0.009
+        }
+      },
+      "pct_trades_50_50_scaleout": 92.2,
+      "avg_micros": 3.72
+    }
+  },
+  "mnq_imbalance_only_by_tier": {
+    "50K": {
+      "total_trades": 199,
+      "trading_sessions_active": 170,
+      "win_rate_pct": 49.75,
+      "tp1_scaleout_hit_rate_pct": 44.72,
+      "net_pnl_usd": 3088.7,
+      "gross_profit_usd": 18745.9,
+      "gross_loss_usd": -15657.2,
+      "total_fees_paid_usd": 396.8,
+      "profit_factor": 1.2,
+      "payoff_ratio": 1.21,
+      "avg_win_usd": 189.35,
+      "avg_loss_usd": -156.57,
+      "expectancy_usd_per_trade": 15.52,
+      "expectancy_r_per_trade": 0.1,
+      "max_drawdown_usd": -1818.02,
+      "return_to_max_dd_ratio": 1.7,
+      "annualized_sharpe": 1.35,
+      "annualized_sortino": 1.67,
+      "van_tharp_sqn": 1.12,
+      "t_statistic": 1.118,
+      "p_value_one_sided": 0.13241,
+      "max_consecutive_wins": 9,
+      "max_consecutive_losses": 9,
+      "walk_forward_split": {
+        "in_sample_first_half": {
+          "trades": 99,
+          "win_rate_pct": 46.46,
+          "tp1_hit_rate_pct": 42.42,
+          "net_pnl_usd": -106.2,
+          "profit_factor": 0.99,
+          "expectancy_usd": -1.07,
+          "expectancy_r": 0.004
+        },
+        "out_of_sample_second_half": {
+          "trades": 100,
+          "win_rate_pct": 53.0,
+          "tp1_hit_rate_pct": 47.0,
+          "net_pnl_usd": 3194.9,
+          "profit_factor": 1.43,
+          "expectancy_usd": 31.95,
+          "expectancy_r": 0.194
+        }
+      },
+      "by_setup": {
+        "IMBALANCE_BREAKOUT_DRIVE": {
+          "trades": 199,
+          "win_rate_pct": 49.75,
+          "tp1_hit_rate_pct": 44.72,
+          "net_pnl_usd": 3088.7,
+          "profit_factor": 1.2,
+          "expectancy_usd": 15.52,
+          "expectancy_r": 0.1
+        }
+      },
+      "by_symbol": {
+        "MNQ": {
+          "trades": 199,
+          "win_rate_pct": 49.75,
+          "tp1_hit_rate_pct": 44.72,
+          "net_pnl_usd": 3088.7,
+          "profit_factor": 1.2,
+          "expectancy_usd": 15.52,
+          "expectancy_r": 0.1
+        }
+      },
+      "pct_trades_50_50_scaleout": 40.2,
+      "avg_micros": 1.61
+    },
+    "100K": {
+      "total_trades": 208,
+      "trading_sessions_active": 181,
+      "win_rate_pct": 50.48,
+      "tp1_scaleout_hit_rate_pct": 45.19,
+      "net_pnl_usd": 5826.3,
+      "gross_profit_usd": 30024.18,
+      "gross_loss_usd": -24197.88,
+      "total_fees_paid_usd": 595.2,
+      "profit_factor": 1.24,
+      "payoff_ratio": 1.22,
+      "avg_win_usd": 285.94,
+      "avg_loss_usd": -234.93,
+      "expectancy_usd_per_trade": 28.01,
+      "expectancy_r_per_trade": 0.144,
+      "max_drawdown_usd": -2875.02,
+      "return_to_max_dd_ratio": 2.03,
+      "annualized_sharpe": 1.65,
+      "annualized_sortino": 1.99,
+      "van_tharp_sqn": 1.65,
+      "t_statistic": 1.653,
+      "p_value_one_sided": 0.049944,
+      "max_consecutive_wins": 9,
+      "max_consecutive_losses": 9,
+      "walk_forward_split": {
+        "in_sample_first_half": {
+          "trades": 104,
+          "win_rate_pct": 48.08,
+          "tp1_hit_rate_pct": 43.27,
+          "net_pnl_usd": 461.52,
+          "profit_factor": 1.04,
+          "expectancy_usd": 4.44,
+          "expectancy_r": 0.053
+        },
+        "out_of_sample_second_half": {
+          "trades": 104,
+          "win_rate_pct": 52.88,
+          "tp1_hit_rate_pct": 47.12,
+          "net_pnl_usd": 5364.78,
+          "profit_factor": 1.46,
+          "expectancy_usd": 51.58,
+          "expectancy_r": 0.235
+        }
+      },
+      "by_setup": {
+        "IMBALANCE_BREAKOUT_DRIVE": {
+          "trades": 208,
+          "win_rate_pct": 50.48,
+          "tp1_hit_rate_pct": 45.19,
+          "net_pnl_usd": 5826.3,
+          "profit_factor": 1.24,
+          "expectancy_usd": 28.01,
+          "expectancy_r": 0.144
+        }
+      },
+      "by_symbol": {
+        "MNQ": {
+          "trades": 208,
+          "win_rate_pct": 50.48,
+          "tp1_hit_rate_pct": 45.19,
+          "net_pnl_usd": 5826.3,
+          "profit_factor": 1.24,
+          "expectancy_usd": 28.01,
+          "expectancy_r": 0.144
+        }
+      },
+      "pct_trades_50_50_scaleout": 69.7,
+      "avg_micros": 2.31
+    },
+    "150K": {
+      "total_trades": 211,
+      "trading_sessions_active": 184,
+      "win_rate_pct": 50.24,
+      "tp1_scaleout_hit_rate_pct": 45.5,
+      "net_pnl_usd": 12372.8,
+      "gross_profit_usd": 49297.24,
+      "gross_loss_usd": -36924.44,
+      "total_fees_paid_usd": 905.2,
+      "profit_factor": 1.34,
+      "payoff_ratio": 1.32,
+      "avg_win_usd": 465.07,
+      "avg_loss_usd": -351.66,
+      "expectancy_usd_per_trade": 58.64,
+      "expectancy_r_per_trade": 0.161,
+      "max_drawdown_usd": -3752.18,
+      "return_to_max_dd_ratio": 3.3,
+      "annualized_sharpe": 2.27,
+      "annualized_sortino": 2.77,
+      "van_tharp_sqn": 1.88,
+      "t_statistic": 1.881,
+      "p_value_one_sided": 0.030646,
+      "max_consecutive_wins": 9,
+      "max_consecutive_losses": 9,
+      "walk_forward_split": {
+        "in_sample_first_half": {
+          "trades": 105,
+          "win_rate_pct": 46.67,
+          "tp1_hit_rate_pct": 42.86,
+          "net_pnl_usd": 1808.98,
+          "profit_factor": 1.09,
+          "expectancy_usd": 17.23,
+          "expectancy_r": 0.041
+        },
+        "out_of_sample_second_half": {
+          "trades": 106,
+          "win_rate_pct": 53.77,
+          "tp1_hit_rate_pct": 48.11,
+          "net_pnl_usd": 10563.82,
+          "profit_factor": 1.6,
+          "expectancy_usd": 99.66,
+          "expectancy_r": 0.28
+        }
+      },
+      "by_setup": {
+        "IMBALANCE_BREAKOUT_DRIVE": {
+          "trades": 211,
+          "win_rate_pct": 50.24,
+          "tp1_hit_rate_pct": 45.5,
+          "net_pnl_usd": 12372.8,
+          "profit_factor": 1.34,
+          "expectancy_usd": 58.64,
+          "expectancy_r": 0.161
+        }
+      },
+      "by_symbol": {
+        "MNQ": {
+          "trades": 211,
+          "win_rate_pct": 50.24,
+          "tp1_hit_rate_pct": 45.5,
+          "net_pnl_usd": 12372.8,
+          "profit_factor": 1.34,
+          "expectancy_usd": 58.64,
+          "expectancy_r": 0.161
+        }
+      },
+      "pct_trades_50_50_scaleout": 90.5,
+      "avg_micros": 3.46
+    }
+  },
+  "nq_mini_1x_imbalance_only": {
+    "total_trades": 210,
+    "trading_sessions_active": 181,
+    "win_rate_pct": 50.48,
+    "tp1_scaleout_hit_rate_pct": 45.24,
+    "net_pnl_usd": 49061.6,
+    "gross_profit_usd": 181211.76,
+    "gross_loss_usd": -132150.16,
+    "total_fees_paid_usd": 848.4,
+    "profit_factor": 1.37,
+    "payoff_ratio": 1.35,
+    "avg_win_usd": 1709.54,
+    "avg_loss_usd": -1270.67,
+    "expectancy_usd_per_trade": 233.63,
+    "expectancy_r_per_trade": 0.162,
+    "max_drawdown_usd": -15981.0,
+    "return_to_max_dd_ratio": 3.07,
+    "annualized_sharpe": 2.03,
+    "annualized_sortino": 2.92,
+    "van_tharp_sqn": 1.74,
+    "t_statistic": 1.74,
+    "p_value_one_sided": 0.041703,
+    "max_consecutive_wins": 9,
+    "max_consecutive_losses": 9,
+    "walk_forward_split": {
+      "in_sample_first_half": {
+        "trades": 105,
+        "win_rate_pct": 48.57,
+        "tp1_hit_rate_pct": 43.81,
+        "net_pnl_usd": 8575.8,
+        "profit_factor": 1.15,
+        "expectancy_usd": 81.67,
+        "expectancy_r": 0.097
+      },
+      "out_of_sample_second_half": {
+        "trades": 105,
+        "win_rate_pct": 52.38,
+        "tp1_hit_rate_pct": 46.67,
+        "net_pnl_usd": 40485.8,
+        "profit_factor": 1.54,
+        "expectancy_usd": 385.58,
+        "expectancy_r": 0.228
+      }
+    },
+    "by_setup": {
+      "IMBALANCE_BREAKOUT_DRIVE": {
+        "trades": 210,
+        "win_rate_pct": 50.48,
+        "tp1_hit_rate_pct": 45.24,
+        "net_pnl_usd": 49061.6,
+        "profit_factor": 1.37,
+        "expectancy_usd": 233.63,
+        "expectancy_r": 0.162
+      }
+    },
+    "by_symbol": {
+      "NQ": {
+        "trades": 210,
+        "win_rate_pct": 50.48,
+        "tp1_hit_rate_pct": 45.24,
+        "net_pnl_usd": 49061.6,
+        "profit_factor": 1.37,
+        "expectancy_usd": 233.63,
+        "expectancy_r": 0.162
+      }
+    },
+    "avg_initial_risk_usd": 1323.33,
+    "worst_single_trade_usd": -3199.04
+  },
+  "lucid_daily_mnq_imbalance_only": {
+    "EOD_TRAILING": {
+      "50K": {
+        "account_size_usd": 50000.0,
+        "profit_target_usd": 3000.0,
+        "max_loss_limit_usd": 2000.0,
+        "target_to_mll_ratio": 1.5,
+        "soft_dll_usd": 1200.0,
+        "eval_fee_onetime_usd": 99.71,
+        "cohort_20_accounts": {
+          "passed_count": 14,
+          "breached_count": 6,
+          "in_progress_count": 0,
+          "pass_rate_pct": 70.0,
+          "median_days_to_pass": 66,
+          "median_trades_to_pass": 77,
+          "total_fees_20_accounts_usd": 1994.2,
+          "total_funded_mll_unlocked_usd": 28000.0,
+          "effective_cost_per_passed_account_usd": 142.44
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 55.32,
+          "eval_breach_rate_pct": 36.7,
+          "median_days_to_pass": 79,
+          "median_trades_to_pass": 92,
+          "expected_eval_cost_per_funded_account_usd": 180.24,
+          "expected_cost_per_1k_funded_mll_usd": 90.12,
+          "funded_stage_first_payout_prob_pct": 58.07,
+          "funded_median_days_to_first_payout": 65,
+          "end_to_end_eval_to_payout_prob_pct": 32.12
+        }
+      },
+      "100K": {
+        "account_size_usd": 100000.0,
+        "profit_target_usd": 6000.0,
+        "max_loss_limit_usd": 3000.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 1800.0,
+        "eval_fee_onetime_usd": 162.74,
+        "cohort_20_accounts": {
+          "passed_count": 13,
+          "breached_count": 5,
+          "in_progress_count": 2,
+          "pass_rate_pct": 65.0,
+          "median_days_to_pass": 96,
+          "median_trades_to_pass": 110,
+          "total_fees_20_accounts_usd": 3254.8,
+          "total_funded_mll_unlocked_usd": 39000.0,
+          "effective_cost_per_passed_account_usd": 250.37
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 52.36,
+          "eval_breach_rate_pct": 29.6,
+          "median_days_to_pass": 105,
+          "median_trades_to_pass": 121,
+          "expected_eval_cost_per_funded_account_usd": 310.81,
+          "expected_cost_per_1k_funded_mll_usd": 103.6,
+          "funded_stage_first_payout_prob_pct": 68.46,
+          "funded_median_days_to_first_payout": 62,
+          "end_to_end_eval_to_payout_prob_pct": 35.85
+        }
+      },
+      "150K": {
+        "account_size_usd": 150000.0,
+        "profit_target_usd": 9000.0,
+        "max_loss_limit_usd": 4500.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 2700.0,
+        "eval_fee_onetime_usd": 235.87,
+        "cohort_20_accounts": {
+          "passed_count": 14,
+          "breached_count": 5,
+          "in_progress_count": 1,
+          "pass_rate_pct": 70.0,
+          "median_days_to_pass": 78,
+          "median_trades_to_pass": 91,
+          "total_fees_20_accounts_usd": 4717.4,
+          "total_funded_mll_unlocked_usd": 63000.0,
+          "effective_cost_per_passed_account_usd": 336.96
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 71.24,
+          "eval_breach_rate_pct": 18.45,
+          "median_days_to_pass": 97,
+          "median_trades_to_pass": 111,
+          "expected_eval_cost_per_funded_account_usd": 331.09,
+          "expected_cost_per_1k_funded_mll_usd": 73.58,
+          "funded_stage_first_payout_prob_pct": 81.64,
+          "funded_median_days_to_first_payout": 52,
+          "end_to_end_eval_to_payout_prob_pct": 58.16
+        }
+      }
+    },
+    "INTRADAY_TRAILING": {
+      "50K": {
+        "account_size_usd": 50000.0,
+        "profit_target_usd": 3000.0,
+        "max_loss_limit_usd": 2000.0,
+        "target_to_mll_ratio": 1.5,
+        "soft_dll_usd": 1200.0,
+        "eval_fee_onetime_usd": 99.71,
+        "cohort_20_accounts": {
+          "passed_count": 13,
+          "breached_count": 7,
+          "in_progress_count": 0,
+          "pass_rate_pct": 65.0,
+          "median_days_to_pass": 61,
+          "median_trades_to_pass": 76,
+          "total_fees_20_accounts_usd": 1994.2,
+          "total_funded_mll_unlocked_usd": 26000.0,
+          "effective_cost_per_passed_account_usd": 153.4
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 52.78,
+          "eval_breach_rate_pct": 41.03,
+          "median_days_to_pass": 77,
+          "median_trades_to_pass": 90,
+          "expected_eval_cost_per_funded_account_usd": 188.92,
+          "expected_cost_per_1k_funded_mll_usd": 94.46,
+          "funded_stage_first_payout_prob_pct": 58.07,
+          "funded_median_days_to_first_payout": 65,
+          "end_to_end_eval_to_payout_prob_pct": 30.65
+        }
+      },
+      "100K": {
+        "account_size_usd": 100000.0,
+        "profit_target_usd": 6000.0,
+        "max_loss_limit_usd": 3000.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 1800.0,
+        "eval_fee_onetime_usd": 162.74,
+        "cohort_20_accounts": {
+          "passed_count": 13,
+          "breached_count": 5,
+          "in_progress_count": 2,
+          "pass_rate_pct": 65.0,
+          "median_days_to_pass": 96,
+          "median_trades_to_pass": 110,
+          "total_fees_20_accounts_usd": 3254.8,
+          "total_funded_mll_unlocked_usd": 39000.0,
+          "effective_cost_per_passed_account_usd": 250.37
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 50.94,
+          "eval_breach_rate_pct": 33.12,
+          "median_days_to_pass": 104,
+          "median_trades_to_pass": 120,
+          "expected_eval_cost_per_funded_account_usd": 319.47,
+          "expected_cost_per_1k_funded_mll_usd": 106.49,
+          "funded_stage_first_payout_prob_pct": 68.46,
+          "funded_median_days_to_first_payout": 62,
+          "end_to_end_eval_to_payout_prob_pct": 34.87
+        }
+      },
+      "150K": {
+        "account_size_usd": 150000.0,
+        "profit_target_usd": 9000.0,
+        "max_loss_limit_usd": 4500.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 2700.0,
+        "eval_fee_onetime_usd": 235.87,
+        "cohort_20_accounts": {
+          "passed_count": 14,
+          "breached_count": 5,
+          "in_progress_count": 1,
+          "pass_rate_pct": 70.0,
+          "median_days_to_pass": 78,
+          "median_trades_to_pass": 91,
+          "total_fees_20_accounts_usd": 4717.4,
+          "total_funded_mll_unlocked_usd": 63000.0,
+          "effective_cost_per_passed_account_usd": 336.96
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 69.82,
+          "eval_breach_rate_pct": 20.89,
+          "median_days_to_pass": 96,
+          "median_trades_to_pass": 110,
+          "expected_eval_cost_per_funded_account_usd": 337.83,
+          "expected_cost_per_1k_funded_mll_usd": 75.07,
+          "funded_stage_first_payout_prob_pct": 81.64,
+          "funded_median_days_to_first_payout": 52,
+          "end_to_end_eval_to_payout_prob_pct": 57.0
+        }
+      }
+    }
+  },
+  "lucid_daily_mnq_generic_all3setups": {
+    "EOD_TRAILING": {
+      "50K": {
+        "account_size_usd": 50000.0,
+        "profit_target_usd": 3000.0,
+        "max_loss_limit_usd": 2000.0,
+        "target_to_mll_ratio": 1.5,
+        "soft_dll_usd": 1200.0,
+        "eval_fee_onetime_usd": 99.71,
+        "cohort_20_accounts": {
+          "passed_count": 2,
+          "breached_count": 18,
+          "in_progress_count": 0,
+          "pass_rate_pct": 10.0,
+          "median_days_to_pass": 55,
+          "median_trades_to_pass": 76,
+          "total_fees_20_accounts_usd": 1994.2,
+          "total_funded_mll_unlocked_usd": 4000.0,
+          "effective_cost_per_passed_account_usd": 997.1
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 8.62,
+          "eval_breach_rate_pct": 89.67,
+          "median_days_to_pass": 71,
+          "median_trades_to_pass": 95,
+          "expected_eval_cost_per_funded_account_usd": 1156.73,
+          "expected_cost_per_1k_funded_mll_usd": 578.37,
+          "funded_stage_first_payout_prob_pct": 11.18,
+          "funded_median_days_to_first_payout": 59,
+          "end_to_end_eval_to_payout_prob_pct": 0.96
+        }
+      },
+      "100K": {
+        "account_size_usd": 100000.0,
+        "profit_target_usd": 6000.0,
+        "max_loss_limit_usd": 3000.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 1800.0,
+        "eval_fee_onetime_usd": 162.74,
+        "cohort_20_accounts": {
+          "passed_count": 0,
+          "breached_count": 17,
+          "in_progress_count": 3,
+          "pass_rate_pct": 0.0,
+          "median_days_to_pass": null,
+          "median_trades_to_pass": null,
+          "total_fees_20_accounts_usd": 3254.8,
+          "total_funded_mll_unlocked_usd": 0.0,
+          "effective_cost_per_passed_account_usd": null
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 5.18,
+          "eval_breach_rate_pct": 88.01,
+          "median_days_to_pass": 108,
+          "median_trades_to_pass": 146,
+          "expected_eval_cost_per_funded_account_usd": 3141.7,
+          "expected_cost_per_1k_funded_mll_usd": 1047.23,
+          "funded_stage_first_payout_prob_pct": 16.5,
+          "funded_median_days_to_first_payout": 61,
+          "end_to_end_eval_to_payout_prob_pct": 0.85
+        }
+      },
+      "150K": {
+        "account_size_usd": 150000.0,
+        "profit_target_usd": 9000.0,
+        "max_loss_limit_usd": 4500.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 2700.0,
+        "eval_fee_onetime_usd": 235.87,
+        "cohort_20_accounts": {
+          "passed_count": 3,
+          "breached_count": 16,
+          "in_progress_count": 1,
+          "pass_rate_pct": 15.0,
+          "median_days_to_pass": 126,
+          "median_trades_to_pass": 167,
+          "total_fees_20_accounts_usd": 4717.4,
+          "total_funded_mll_unlocked_usd": 13500.0,
+          "effective_cost_per_passed_account_usd": 1572.47
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 11.06,
+          "eval_breach_rate_pct": 79.68,
+          "median_days_to_pass": 108,
+          "median_trades_to_pass": 146,
+          "expected_eval_cost_per_funded_account_usd": 2132.64,
+          "expected_cost_per_1k_funded_mll_usd": 473.92,
+          "funded_stage_first_payout_prob_pct": 27.04,
+          "funded_median_days_to_first_payout": 56,
+          "end_to_end_eval_to_payout_prob_pct": 2.99
+        }
+      }
+    },
+    "INTRADAY_TRAILING": {
+      "50K": {
+        "account_size_usd": 50000.0,
+        "profit_target_usd": 3000.0,
+        "max_loss_limit_usd": 2000.0,
+        "target_to_mll_ratio": 1.5,
+        "soft_dll_usd": 1200.0,
+        "eval_fee_onetime_usd": 99.71,
+        "cohort_20_accounts": {
+          "passed_count": 2,
+          "breached_count": 18,
+          "in_progress_count": 0,
+          "pass_rate_pct": 10.0,
+          "median_days_to_pass": 55,
+          "median_trades_to_pass": 76,
+          "total_fees_20_accounts_usd": 1994.2,
+          "total_funded_mll_unlocked_usd": 4000.0,
+          "effective_cost_per_passed_account_usd": 997.1
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 8.16,
+          "eval_breach_rate_pct": 90.66,
+          "median_days_to_pass": 70,
+          "median_trades_to_pass": 93,
+          "expected_eval_cost_per_funded_account_usd": 1221.94,
+          "expected_cost_per_1k_funded_mll_usd": 610.97,
+          "funded_stage_first_payout_prob_pct": 11.18,
+          "funded_median_days_to_first_payout": 59,
+          "end_to_end_eval_to_payout_prob_pct": 0.91
+        }
+      },
+      "100K": {
+        "account_size_usd": 100000.0,
+        "profit_target_usd": 6000.0,
+        "max_loss_limit_usd": 3000.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 1800.0,
+        "eval_fee_onetime_usd": 162.74,
+        "cohort_20_accounts": {
+          "passed_count": 0,
+          "breached_count": 17,
+          "in_progress_count": 3,
+          "pass_rate_pct": 0.0,
+          "median_days_to_pass": null,
+          "median_trades_to_pass": null,
+          "total_fees_20_accounts_usd": 3254.8,
+          "total_funded_mll_unlocked_usd": 0.0,
+          "effective_cost_per_passed_account_usd": null
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 4.93,
+          "eval_breach_rate_pct": 89.34,
+          "median_days_to_pass": 107,
+          "median_trades_to_pass": 142,
+          "expected_eval_cost_per_funded_account_usd": 3301.01,
+          "expected_cost_per_1k_funded_mll_usd": 1100.34,
+          "funded_stage_first_payout_prob_pct": 16.5,
+          "funded_median_days_to_first_payout": 61,
+          "end_to_end_eval_to_payout_prob_pct": 0.81
+        }
+      },
+      "150K": {
+        "account_size_usd": 150000.0,
+        "profit_target_usd": 9000.0,
+        "max_loss_limit_usd": 4500.0,
+        "target_to_mll_ratio": 2.0,
+        "soft_dll_usd": 2700.0,
+        "eval_fee_onetime_usd": 235.87,
+        "cohort_20_accounts": {
+          "passed_count": 3,
+          "breached_count": 16,
+          "in_progress_count": 1,
+          "pass_rate_pct": 15.0,
+          "median_days_to_pass": 126,
+          "median_trades_to_pass": 167,
+          "total_fees_20_accounts_usd": 4717.4,
+          "total_funded_mll_unlocked_usd": 13500.0,
+          "effective_cost_per_passed_account_usd": 1572.47
+        },
+        "monte_carlo_10k": {
+          "eval_pass_rate_pct": 10.63,
+          "eval_breach_rate_pct": 81.37,
+          "median_days_to_pass": 107,
+          "median_trades_to_pass": 144,
+          "expected_eval_cost_per_funded_account_usd": 2218.91,
+          "expected_cost_per_1k_funded_mll_usd": 493.09,
+          "funded_stage_first_payout_prob_pct": 27.04,
+          "funded_median_days_to_first_payout": 56,
+          "end_to_end_eval_to_payout_prob_pct": 2.87
+        }
+      }
+    }
+  },
+  "lucid_daily_1x_mini_nq_imbalance_eod": {
+    "50K": {
+      "eval_pass_rate_pct": 16.98,
+      "eval_breach_rate_pct": 83.02,
+      "median_days_to_pass": 8
+    },
+    "100K": {
+      "eval_pass_rate_pct": 25.32,
+      "eval_breach_rate_pct": 74.68,
+      "median_days_to_pass": 10
+    },
+    "150K": {
+      "eval_pass_rate_pct": 33.74,
+      "eval_breach_rate_pct": 66.24,
+      "median_days_to_pass": 13
+    }
+  }
+}

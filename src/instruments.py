@@ -179,6 +179,24 @@ CME_MICRO_SPECS: Dict[str, FuturesSpec] = {
 
 CME_CORE4_SYMBOLS = ("MES", "MNQ", "MGC", "MCL")
 
+# Official CME E-mini Nasdaq-100 (NQ = 10x MNQ) for head-to-head MNQ vs NQ prop-sizing study
+NQ_MINI_SPEC = FuturesSpec(
+    symbol="NQ",
+    yahoo_ticker="NQ=F",
+    name="E-mini Nasdaq-100 (Full Mini = 10x MNQ)",
+    exchange="CME",
+    tick_size=0.25,
+    tick_value=5.00,
+    point_value=20.00,
+    commission_rt=4.04,
+    slippage_ticks=2,         # 2 ticks ($10.00) conservative market-order slippage on fast NQ
+    profile_bin_ticks=8,      # 2.00 pt Volume Profile rows
+    rth_start="09:30",
+    rth_end="16:00",
+    ib_end="10:30",
+    max_contracts_50k=1,      # Even 1 Mini NQ risks ~$1,400+ on typical 5m ATR!
+)
+
 
 
 @dataclass(frozen=True)
