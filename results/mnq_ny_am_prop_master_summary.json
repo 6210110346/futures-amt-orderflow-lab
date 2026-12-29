@@ -1,0 +1,871 @@
+{
+  "dataset": {
+    "bars_1m": 784910,
+    "bars_5m": 157070,
+    "sessions_total": 577,
+    "sessions_train": 294,
+    "sessions_val": 140,
+    "sessions_test": 143,
+    "cme_nq_pearson_r": 0.9942,
+    "cme_nq_overlap_5m_bars": 12480,
+    "date_start": "2024-08-27",
+    "date_end": "2026-12-23"
+  },
+  "ml_ensemble": {
+    "n_candidates": 11945,
+    "val_auc": 0.5648,
+    "test_auc": 0.5545
+  },
+  "models": {
+    "M1": {
+      "splits": {
+        "TRAIN": {
+          "days": 294,
+          "n_trades": 287,
+          "trades_per_week": 4.88,
+          "win_rate_pct": 38.68,
+          "avg_rr": 2.19,
+          "profit_factor": 1.38,
+          "total_r": 66.84,
+          "mean_r_per_month": 4.77,
+          "median_r_per_month": 2.55,
+          "max_month_r": 19.63,
+          "min_month_r": -5.24,
+          "months_ge_15r": 2,
+          "months_ge_20r": 0,
+          "months_total": 15,
+          "max_dd_r": -12.52,
+          "sharpe_ann": 1.99,
+          "p_value_1sided": 0.0174,
+          "monthly_r_dict": {
+            "2024-08": -1.14,
+            "2024-09": 1.96,
+            "2024-10": 5.48,
+            "2024-11": 1.08,
+            "2024-12": 7.62,
+            "2025-01": -1.56,
+            "2025-02": 19.63,
+            "2025-03": 8.01,
+            "2025-04": 19.05,
+            "2025-05": 7.92,
+            "2025-06": -5.24,
+            "2025-07": -2.68,
+            "2025-08": 2.55,
+            "2025-09": 6.13,
+            "2025-10": -1.97
+          }
+        },
+        "VAL": {
+          "days": 140,
+          "n_trades": 154,
+          "trades_per_week": 5.5,
+          "win_rate_pct": 33.12,
+          "avg_rr": 2.58,
+          "profit_factor": 1.28,
+          "total_r": 27.77,
+          "mean_r_per_month": 4.17,
+          "median_r_per_month": 3.62,
+          "max_month_r": 21.35,
+          "min_month_r": -6.56,
+          "months_ge_15r": 1,
+          "months_ge_20r": 1,
+          "months_total": 7,
+          "max_dd_r": -12.91,
+          "sharpe_ann": 1.57,
+          "p_value_1sided": 0.11748,
+          "monthly_r_dict": {
+            "2025-11": -2.13,
+            "2025-12": 5.55,
+            "2026-01": -6.56,
+            "2026-02": 8.46,
+            "2026-03": -2.53,
+            "2026-04": 21.35,
+            "2026-05": 3.62
+          }
+        },
+        "TEST": {
+          "days": 143,
+          "n_trades": 156,
+          "trades_per_week": 5.45,
+          "win_rate_pct": 35.9,
+          "avg_rr": 2.54,
+          "profit_factor": 1.42,
+          "total_r": 41.11,
+          "mean_r_per_month": 6.04,
+          "median_r_per_month": 7.47,
+          "max_month_r": 15.81,
+          "min_month_r": -7.54,
+          "months_ge_15r": 1,
+          "months_ge_20r": 0,
+          "months_total": 7,
+          "max_dd_r": -24.24,
+          "sharpe_ann": 2.23,
+          "p_value_1sided": 0.05304,
+          "monthly_r_dict": {
+            "2026-06": 13.31,
+            "2026-07": 2.15,
+            "2026-08": -7.54,
+            "2026-09": 7.47,
+            "2026-10": 0.71,
+            "2026-11": 9.21,
+            "2026-12": 15.81
+          }
+        },
+        "OOS_COMBINED": {
+          "days": 283,
+          "n_trades": 310,
+          "trades_per_week": 5.48,
+          "win_rate_pct": 34.52,
+          "avg_rr": 2.56,
+          "profit_factor": 1.35,
+          "total_r": 68.88,
+          "mean_r_per_month": 5.11,
+          "median_r_per_month": 4.59,
+          "max_month_r": 21.35,
+          "min_month_r": -7.54,
+          "months_ge_15r": 2,
+          "months_ge_20r": 1,
+          "months_total": 14,
+          "max_dd_r": -24.24,
+          "sharpe_ann": 1.91,
+          "p_value_1sided": 0.02285,
+          "monthly_r_dict": {
+            "2025-11": -2.13,
+            "2025-12": 5.55,
+            "2026-01": -6.56,
+            "2026-02": 8.46,
+            "2026-03": -2.53,
+            "2026-04": 21.35,
+            "2026-05": 3.62,
+            "2026-06": 13.31,
+            "2026-07": 2.15,
+            "2026-08": -7.54,
+            "2026-09": 7.47,
+            "2026-10": 0.71,
+            "2026-11": 9.21,
+            "2026-12": 15.81
+          }
+        }
+      },
+      "prop_mc_optimal": {
+        "LucidDaily_50K": {
+          "risk_usd_per_r": 150.0,
+          "pass_pct": 66.42,
+          "breach_pct": 29.1,
+          "med_days": 47,
+          "med_weeks": 9.4
+        },
+        "LucidDaily_100K": {
+          "risk_usd_per_r": 225.0,
+          "pass_pct": 57.71,
+          "breach_pct": 30.22,
+          "med_days": 62,
+          "med_weeks": 12.4
+        },
+        "LucidDaily_150K": {
+          "risk_usd_per_r": 340.0,
+          "pass_pct": 57.84,
+          "breach_pct": 30.49,
+          "med_days": 62,
+          "med_weeks": 12.4
+        },
+        "Topstep_50K": {
+          "risk_usd_per_r": 150.0,
+          "pass_pct": 66.42,
+          "breach_pct": 29.1,
+          "med_days": 47,
+          "med_weeks": 9.4
+        },
+        "Topstep_100K": {
+          "risk_usd_per_r": 225.0,
+          "pass_pct": 57.71,
+          "breach_pct": 30.22,
+          "med_days": 62,
+          "med_weeks": 12.4
+        },
+        "Topstep_150K": {
+          "risk_usd_per_r": 340.0,
+          "pass_pct": 57.84,
+          "breach_pct": 30.49,
+          "med_days": 62,
+          "med_weeks": 12.4
+        }
+      },
+      "prop_mc_raw_8pct": {
+        "LucidDaily_50K_raw160": {
+          "risk_usd_per_r": 160.0,
+          "pass_pct": 65.52,
+          "breach_pct": 31.69,
+          "med_days": 43,
+          "med_weeks": 8.6
+        }
+      }
+    },
+    "M2": {
+      "splits": {
+        "TRAIN": {
+          "days": 294,
+          "n_trades": 416,
+          "trades_per_week": 7.07,
+          "win_rate_pct": 33.65,
+          "avg_rr": 3.0,
+          "profit_factor": 1.52,
+          "total_r": 158.61,
+          "mean_r_per_month": 11.33,
+          "median_r_per_month": 11.5,
+          "max_month_r": 29.05,
+          "min_month_r": -17.41,
+          "months_ge_15r": 6,
+          "months_ge_20r": 5,
+          "months_total": 15,
+          "max_dd_r": -26.65,
+          "sharpe_ann": 2.08,
+          "p_value_1sided": 0.00278,
+          "monthly_r_dict": {
+            "2024-08": -2.75,
+            "2024-09": 5.3,
+            "2024-10": 7.45,
+            "2024-11": 17.07,
+            "2024-12": 23.76,
+            "2025-01": -17.41,
+            "2025-02": 27.85,
+            "2025-03": 29.05,
+            "2025-04": 26.26,
+            "2025-05": 11.92,
+            "2025-06": -8.66,
+            "2025-07": -2.67,
+            "2025-08": 8.35,
+            "2025-09": 21.59,
+            "2025-10": 11.5
+          }
+        },
+        "VAL": {
+          "days": 140,
+          "n_trades": 219,
+          "trades_per_week": 7.82,
+          "win_rate_pct": 32.42,
+          "avg_rr": 3.11,
+          "profit_factor": 1.49,
+          "total_r": 82.04,
+          "mean_r_per_month": 12.31,
+          "median_r_per_month": 9.04,
+          "max_month_r": 65.47,
+          "min_month_r": -13.02,
+          "months_ge_15r": 3,
+          "months_ge_20r": 1,
+          "months_total": 7,
+          "max_dd_r": -21.29,
+          "sharpe_ann": 2.03,
+          "p_value_1sided": 0.02521,
+          "monthly_r_dict": {
+            "2025-11": -1.18,
+            "2025-12": 15.7,
+            "2026-01": -9.75,
+            "2026-02": 15.78,
+            "2026-03": -13.02,
+            "2026-04": 65.47,
+            "2026-05": 9.04
+          }
+        },
+        "TEST": {
+          "days": 143,
+          "n_trades": 220,
+          "trades_per_week": 7.69,
+          "win_rate_pct": 30.91,
+          "avg_rr": 3.67,
+          "profit_factor": 1.64,
+          "total_r": 104.31,
+          "mean_r_per_month": 15.32,
+          "median_r_per_month": 12.15,
+          "max_month_r": 34.41,
+          "min_month_r": -11.91,
+          "months_ge_15r": 3,
+          "months_ge_20r": 3,
+          "months_total": 7,
+          "max_dd_r": -34.66,
+          "sharpe_ann": 2.4,
+          "p_value_1sided": 0.01518,
+          "monthly_r_dict": {
+            "2026-06": 29.23,
+            "2026-07": -11.91,
+            "2026-08": 1.64,
+            "2026-09": 34.41,
+            "2026-10": 12.15,
+            "2026-11": 11.41,
+            "2026-12": 27.37
+          }
+        },
+        "OOS_COMBINED": {
+          "days": 283,
+          "n_trades": 439,
+          "trades_per_week": 7.76,
+          "win_rate_pct": 31.66,
+          "avg_rr": 3.38,
+          "profit_factor": 1.57,
+          "total_r": 186.35,
+          "mean_r_per_month": 13.83,
+          "median_r_per_month": 11.78,
+          "max_month_r": 65.47,
+          "min_month_r": -13.02,
+          "months_ge_15r": 6,
+          "months_ge_20r": 4,
+          "months_total": 14,
+          "max_dd_r": -34.66,
+          "sharpe_ann": 2.22,
+          "p_value_1sided": 0.00174,
+          "monthly_r_dict": {
+            "2025-11": -1.18,
+            "2025-12": 15.7,
+            "2026-01": -9.75,
+            "2026-02": 15.78,
+            "2026-03": -13.02,
+            "2026-04": 65.47,
+            "2026-05": 9.04,
+            "2026-06": 29.23,
+            "2026-07": -11.91,
+            "2026-08": 1.64,
+            "2026-09": 34.41,
+            "2026-10": 12.15,
+            "2026-11": 11.41,
+            "2026-12": 27.37
+          }
+        }
+      },
+      "prop_mc_optimal": {
+        "LucidDaily_50K": {
+          "risk_usd_per_r": 85.0,
+          "pass_pct": 69.71,
+          "breach_pct": 26.14,
+          "med_days": 41,
+          "med_weeks": 8.2
+        },
+        "LucidDaily_100K": {
+          "risk_usd_per_r": 125.0,
+          "pass_pct": 67.08,
+          "breach_pct": 26.01,
+          "med_days": 50,
+          "med_weeks": 10.0
+        },
+        "LucidDaily_150K": {
+          "risk_usd_per_r": 190.0,
+          "pass_pct": 67.0,
+          "breach_pct": 26.43,
+          "med_days": 49,
+          "med_weeks": 9.8
+        },
+        "Topstep_50K": {
+          "risk_usd_per_r": 85.0,
+          "pass_pct": 70.86,
+          "breach_pct": 26.03,
+          "med_days": 39,
+          "med_weeks": 7.8
+        },
+        "Topstep_100K": {
+          "risk_usd_per_r": 125.0,
+          "pass_pct": 67.7,
+          "breach_pct": 26.0,
+          "med_days": 49,
+          "med_weeks": 9.8
+        },
+        "Topstep_150K": {
+          "risk_usd_per_r": 190.0,
+          "pass_pct": 67.64,
+          "breach_pct": 26.41,
+          "med_days": 48,
+          "med_weeks": 9.6
+        }
+      },
+      "prop_mc_raw_8pct": {
+        "LucidDaily_50K_raw160": {
+          "risk_usd_per_r": 160.0,
+          "pass_pct": 52.04,
+          "breach_pct": 46.85,
+          "med_days": 27,
+          "med_weeks": 5.4
+        }
+      }
+    },
+    "M3": {
+      "splits": {
+        "TRAIN": {
+          "days": 294,
+          "n_trades": 447,
+          "trades_per_week": 7.6,
+          "win_rate_pct": 34.45,
+          "avg_rr": 2.99,
+          "profit_factor": 1.57,
+          "total_r": 195.88,
+          "mean_r_per_month": 13.99,
+          "median_r_per_month": 17.69,
+          "max_month_r": 37.89,
+          "min_month_r": -22.81,
+          "months_ge_15r": 8,
+          "months_ge_20r": 7,
+          "months_total": 15,
+          "max_dd_r": -33.26,
+          "sharpe_ann": 2.13,
+          "p_value_1sided": 0.00101,
+          "monthly_r_dict": {
+            "2024-08": -3.25,
+            "2024-09": 0.87,
+            "2024-10": 5.36,
+            "2024-11": 28.7,
+            "2024-12": 37.89,
+            "2025-01": -22.81,
+            "2025-02": 29.38,
+            "2025-03": 29.98,
+            "2025-04": 26.26,
+            "2025-05": 17.69,
+            "2025-06": -7.73,
+            "2025-07": -2.92,
+            "2025-08": 6.79,
+            "2025-09": 26.69,
+            "2025-10": 22.99
+          }
+        },
+        "VAL": {
+          "days": 140,
+          "n_trades": 239,
+          "trades_per_week": 8.54,
+          "win_rate_pct": 33.89,
+          "avg_rr": 3.13,
+          "profit_factor": 1.61,
+          "total_r": 115.88,
+          "mean_r_per_month": 17.38,
+          "median_r_per_month": 10.57,
+          "max_month_r": 97.75,
+          "min_month_r": -14.05,
+          "months_ge_15r": 2,
+          "months_ge_20r": 2,
+          "months_total": 7,
+          "max_dd_r": -23.02,
+          "sharpe_ann": 2.19,
+          "p_value_1sided": 0.00895,
+          "monthly_r_dict": {
+            "2025-11": -0.96,
+            "2025-12": 14.04,
+            "2026-01": -11.79,
+            "2026-02": 20.32,
+            "2026-03": -14.05,
+            "2026-04": 97.75,
+            "2026-05": 10.57
+          }
+        },
+        "TEST": {
+          "days": 143,
+          "n_trades": 238,
+          "trades_per_week": 8.32,
+          "win_rate_pct": 30.25,
+          "avg_rr": 3.82,
+          "profit_factor": 1.66,
+          "total_r": 125.02,
+          "mean_r_per_month": 18.36,
+          "median_r_per_month": 20.41,
+          "max_month_r": 36.71,
+          "min_month_r": -11.61,
+          "months_ge_15r": 4,
+          "months_ge_20r": 4,
+          "months_total": 7,
+          "max_dd_r": -37.63,
+          "sharpe_ann": 2.28,
+          "p_value_1sided": 0.012,
+          "monthly_r_dict": {
+            "2026-06": 29.58,
+            "2026-07": -11.61,
+            "2026-08": 13.88,
+            "2026-09": 36.71,
+            "2026-10": 20.41,
+            "2026-11": 8.57,
+            "2026-12": 27.47
+          }
+        },
+        "OOS_COMBINED": {
+          "days": 283,
+          "n_trades": 477,
+          "trades_per_week": 8.43,
+          "win_rate_pct": 32.08,
+          "avg_rr": 3.45,
+          "profit_factor": 1.63,
+          "total_r": 240.9,
+          "mean_r_per_month": 17.88,
+          "median_r_per_month": 13.96,
+          "max_month_r": 97.75,
+          "min_month_r": -14.05,
+          "months_ge_15r": 6,
+          "months_ge_20r": 6,
+          "months_total": 14,
+          "max_dd_r": -37.63,
+          "sharpe_ann": 2.24,
+          "p_value_1sided": 0.00055,
+          "monthly_r_dict": {
+            "2025-11": -0.96,
+            "2025-12": 14.04,
+            "2026-01": -11.79,
+            "2026-02": 20.32,
+            "2026-03": -14.05,
+            "2026-04": 97.75,
+            "2026-05": 10.57,
+            "2026-06": 29.58,
+            "2026-07": -11.61,
+            "2026-08": 13.88,
+            "2026-09": 36.71,
+            "2026-10": 20.41,
+            "2026-11": 8.57,
+            "2026-12": 27.47
+          }
+        }
+      },
+      "prop_mc_optimal": {
+        "LucidDaily_50K": {
+          "risk_usd_per_r": 75.0,
+          "pass_pct": 67.65,
+          "breach_pct": 26.81,
+          "med_days": 43,
+          "med_weeks": 8.6
+        },
+        "LucidDaily_100K": {
+          "risk_usd_per_r": 110.0,
+          "pass_pct": 65.9,
+          "breach_pct": 26.55,
+          "med_days": 50,
+          "med_weeks": 10.0
+        },
+        "LucidDaily_150K": {
+          "risk_usd_per_r": 165.0,
+          "pass_pct": 65.9,
+          "breach_pct": 26.55,
+          "med_days": 50,
+          "med_weeks": 10.0
+        },
+        "Topstep_50K": {
+          "risk_usd_per_r": 75.0,
+          "pass_pct": 69.38,
+          "breach_pct": 26.65,
+          "med_days": 40,
+          "med_weeks": 8.0
+        },
+        "Topstep_100K": {
+          "risk_usd_per_r": 110.0,
+          "pass_pct": 67.43,
+          "breach_pct": 26.51,
+          "med_days": 48,
+          "med_weeks": 9.6
+        },
+        "Topstep_150K": {
+          "risk_usd_per_r": 165.0,
+          "pass_pct": 67.43,
+          "breach_pct": 26.51,
+          "med_days": 48,
+          "med_weeks": 9.6
+        }
+      },
+      "prop_mc_raw_8pct": {
+        "LucidDaily_50K_raw160": {
+          "risk_usd_per_r": 160.0,
+          "pass_pct": 47.07,
+          "breach_pct": 51.21,
+          "med_days": 28,
+          "med_weeks": 5.6
+        }
+      }
+    },
+    "M4a": {
+      "splits": {
+        "TRAIN": null,
+        "VAL": {
+          "days": 140,
+          "n_trades": 122,
+          "trades_per_week": 4.36,
+          "win_rate_pct": 45.9,
+          "avg_rr": 1.9,
+          "profit_factor": 1.61,
+          "total_r": 44.64,
+          "mean_r_per_month": 6.7,
+          "median_r_per_month": 8.05,
+          "max_month_r": 18.69,
+          "min_month_r": -3.46,
+          "months_ge_15r": 1,
+          "months_ge_20r": 0,
+          "months_total": 7,
+          "max_dd_r": -8.53,
+          "sharpe_ann": 2.66,
+          "p_value_1sided": 0.02437,
+          "monthly_r_dict": {
+            "2025-11": -1.37,
+            "2025-12": 11.14,
+            "2026-01": 2.91,
+            "2026-02": 8.68,
+            "2026-03": -3.46,
+            "2026-04": 18.69,
+            "2026-05": 8.05
+          }
+        },
+        "TEST": {
+          "days": 143,
+          "n_trades": 101,
+          "trades_per_week": 3.53,
+          "win_rate_pct": 34.65,
+          "avg_rr": 3.54,
+          "profit_factor": 1.88,
+          "total_r": 64.06,
+          "mean_r_per_month": 9.41,
+          "median_r_per_month": 12.58,
+          "max_month_r": 21.57,
+          "min_month_r": -6.93,
+          "months_ge_15r": 3,
+          "months_ge_20r": 1,
+          "months_total": 7,
+          "max_dd_r": -13.93,
+          "sharpe_ann": 2.78,
+          "p_value_1sided": 0.01999,
+          "monthly_r_dict": {
+            "2026-06": 21.57,
+            "2026-07": -6.93,
+            "2026-08": -4.6,
+            "2026-09": 18.01,
+            "2026-10": 4.3,
+            "2026-11": 19.14,
+            "2026-12": 12.58
+          }
+        },
+        "OOS_COMBINED": {
+          "days": 283,
+          "n_trades": 223,
+          "trades_per_week": 3.94,
+          "win_rate_pct": 40.81,
+          "avg_rr": 2.53,
+          "profit_factor": 1.74,
+          "total_r": 108.7,
+          "mean_r_per_month": 8.07,
+          "median_r_per_month": 8.36,
+          "max_month_r": 21.57,
+          "min_month_r": -6.93,
+          "months_ge_15r": 4,
+          "months_ge_20r": 1,
+          "months_total": 14,
+          "max_dd_r": -13.93,
+          "sharpe_ann": 2.7,
+          "p_value_1sided": 0.00234,
+          "monthly_r_dict": {
+            "2025-11": -1.37,
+            "2025-12": 11.14,
+            "2026-01": 2.91,
+            "2026-02": 8.68,
+            "2026-03": -3.46,
+            "2026-04": 18.69,
+            "2026-05": 8.05,
+            "2026-06": 21.57,
+            "2026-07": -6.93,
+            "2026-08": -4.6,
+            "2026-09": 18.01,
+            "2026-10": 4.3,
+            "2026-11": 19.14,
+            "2026-12": 12.58
+          }
+        }
+      },
+      "prop_mc_optimal": {
+        "LucidDaily_50K": {
+          "risk_usd_per_r": 150.0,
+          "pass_pct": 82.11,
+          "breach_pct": 14.52,
+          "med_days": 43,
+          "med_weeks": 8.6
+        },
+        "LucidDaily_100K": {
+          "risk_usd_per_r": 225.0,
+          "pass_pct": 77.72,
+          "breach_pct": 14.96,
+          "med_days": 54,
+          "med_weeks": 10.8
+        },
+        "LucidDaily_150K": {
+          "risk_usd_per_r": 340.0,
+          "pass_pct": 77.63,
+          "breach_pct": 15.23,
+          "med_days": 53,
+          "med_weeks": 10.6
+        },
+        "Topstep_50K": {
+          "risk_usd_per_r": 150.0,
+          "pass_pct": 82.47,
+          "breach_pct": 14.48,
+          "med_days": 42,
+          "med_weeks": 8.4
+        },
+        "Topstep_100K": {
+          "risk_usd_per_r": 225.0,
+          "pass_pct": 77.96,
+          "breach_pct": 14.95,
+          "med_days": 54,
+          "med_weeks": 10.8
+        },
+        "Topstep_150K": {
+          "risk_usd_per_r": 340.0,
+          "pass_pct": 77.89,
+          "breach_pct": 15.22,
+          "med_days": 53,
+          "med_weeks": 10.6
+        }
+      },
+      "prop_mc_raw_8pct": {
+        "LucidDaily_50K_raw160": {
+          "risk_usd_per_r": 160.0,
+          "pass_pct": 80.9,
+          "breach_pct": 16.5,
+          "med_days": 40,
+          "med_weeks": 8.0
+        }
+      }
+    },
+    "M4b": {
+      "splits": {
+        "TRAIN": null,
+        "VAL": {
+          "days": 140,
+          "n_trades": 145,
+          "trades_per_week": 5.18,
+          "win_rate_pct": 44.14,
+          "avg_rr": 2.03,
+          "profit_factor": 1.61,
+          "total_r": 49.35,
+          "mean_r_per_month": 7.4,
+          "median_r_per_month": 8.34,
+          "max_month_r": 18.54,
+          "min_month_r": -5.06,
+          "months_ge_15r": 1,
+          "months_ge_20r": 0,
+          "months_total": 7,
+          "max_dd_r": -13.42,
+          "sharpe_ann": 2.91,
+          "p_value_1sided": 0.01731,
+          "monthly_r_dict": {
+            "2025-11": -5.06,
+            "2025-12": 9.23,
+            "2026-01": 3.47,
+            "2026-02": 8.34,
+            "2026-03": 4.57,
+            "2026-04": 18.54,
+            "2026-05": 10.25
+          }
+        },
+        "TEST": {
+          "days": 143,
+          "n_trades": 123,
+          "trades_per_week": 4.3,
+          "win_rate_pct": 37.4,
+          "avg_rr": 2.95,
+          "profit_factor": 1.76,
+          "total_r": 59.71,
+          "mean_r_per_month": 8.77,
+          "median_r_per_month": 8.22,
+          "max_month_r": 22.62,
+          "min_month_r": -4.6,
+          "months_ge_15r": 2,
+          "months_ge_20r": 1,
+          "months_total": 7,
+          "max_dd_r": -16.51,
+          "sharpe_ann": 2.84,
+          "p_value_1sided": 0.0183,
+          "monthly_r_dict": {
+            "2026-06": 22.62,
+            "2026-07": -2.83,
+            "2026-08": -4.6,
+            "2026-09": 9.98,
+            "2026-10": 8.03,
+            "2026-11": 18.29,
+            "2026-12": 8.22
+          }
+        },
+        "OOS_COMBINED": {
+          "days": 283,
+          "n_trades": 268,
+          "trades_per_week": 4.73,
+          "win_rate_pct": 41.04,
+          "avg_rr": 2.42,
+          "profit_factor": 1.68,
+          "total_r": 109.05,
+          "mean_r_per_month": 8.09,
+          "median_r_per_month": 8.28,
+          "max_month_r": 22.62,
+          "min_month_r": -5.06,
+          "months_ge_15r": 3,
+          "months_ge_20r": 1,
+          "months_total": 14,
+          "max_dd_r": -16.51,
+          "sharpe_ann": 2.87,
+          "p_value_1sided": 0.00152,
+          "monthly_r_dict": {
+            "2025-11": -5.06,
+            "2025-12": 9.23,
+            "2026-01": 3.47,
+            "2026-02": 8.34,
+            "2026-03": 4.57,
+            "2026-04": 18.54,
+            "2026-05": 10.25,
+            "2026-06": 22.62,
+            "2026-07": -2.83,
+            "2026-08": -4.6,
+            "2026-09": 9.98,
+            "2026-10": 8.03,
+            "2026-11": 18.29,
+            "2026-12": 8.22
+          }
+        }
+      },
+      "prop_mc_optimal": {
+        "LucidDaily_50K": {
+          "risk_usd_per_r": 150.0,
+          "pass_pct": 84.61,
+          "breach_pct": 12.82,
+          "med_days": 41,
+          "med_weeks": 8.2
+        },
+        "LucidDaily_100K": {
+          "risk_usd_per_r": 225.0,
+          "pass_pct": 79.45,
+          "breach_pct": 13.21,
+          "med_days": 54,
+          "med_weeks": 10.8
+        },
+        "LucidDaily_150K": {
+          "risk_usd_per_r": 340.0,
+          "pass_pct": 79.38,
+          "breach_pct": 13.42,
+          "med_days": 54,
+          "med_weeks": 10.8
+        },
+        "Topstep_50K": {
+          "risk_usd_per_r": 150.0,
+          "pass_pct": 84.61,
+          "breach_pct": 12.82,
+          "med_days": 41,
+          "med_weeks": 8.2
+        },
+        "Topstep_100K": {
+          "risk_usd_per_r": 225.0,
+          "pass_pct": 79.45,
+          "breach_pct": 13.21,
+          "med_days": 54,
+          "med_weeks": 10.8
+        },
+        "Topstep_150K": {
+          "risk_usd_per_r": 340.0,
+          "pass_pct": 79.38,
+          "breach_pct": 13.42,
+          "med_days": 54,
+          "med_weeks": 10.8
+        }
+      },
+      "prop_mc_raw_8pct": {
+        "LucidDaily_50K_raw160": {
+          "risk_usd_per_r": 160.0,
+          "pass_pct": 83.56,
+          "breach_pct": 14.82,
+          "med_days": 38,
+          "med_weeks": 7.6
+        }
+      }
+    }
+  }
+}

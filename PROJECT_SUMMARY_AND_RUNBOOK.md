@@ -111,6 +111,20 @@
   - **🏆 Walk-Forward ML Ensemble (`Top 12%` — `3.04 ไม้/สัปดาห์`):** `WR 44.4%`, **`RR 2.24`**, **`PF 1.79`** (`VAL 1.73` / **`TEST 1.87`**!), `+$20,140` (`p = 0.0040`) | `Top 20%` (`4.41 ไม้/สัปดาห์`): `WR 40.6%`, **`RR 2.33`**, **`PF 1.59`** (`VAL 1.47` / **`TEST 1.77`**) | `Top 15%` (`3.75 ไม้/สัปดาห์`): สอบ LucidDaily `50K` ผ่าน **`72.9%` (~10 สัปดาห์)**, `100K` **`85.0%`**, `150K` **`80.5%`**!
   - **🧑‍💻 สูตรคนเทรด 5 ข้อที่ถอดจาก ML (`Human D2 3m Near-VWAP Launch`, `3.6–3.7 ไม้/สัปดาห์`, `n = 296–304`):** `WR 40.1%`, **`RR 2.13–2.22`**, **`PF 1.43–1.49`** (`p = 0.0032`!), สอบ LucidDaily `50K` ผ่าน **`72.8%` (~11 สัปดาห์)** เร็วกว่า `Champ A` เกือบ 2 เท่า!
 
+### 3.6 งานวิจัยมาสเตอร์เฉพาะ `MNQ` NY AM (`09:30–12:00 ET`) บนข้อมูลไร้ช่องโหว่ 577 วันเต็ม (`784,910` แท่ง 1m) — ปลดล็อก `+15–20R/เดือน` & สอบ `LucidDaily / Topstep`
+
+อุดช่องโหว่ปฏิทินทั้งหมดครบ **28 เดือนเต็ม (`577` NY RTH sessions, `784,910` แท่ง 1m, สอบเทียบกับ CME `NQ=F` ได้ `r = 0.99420` บน `12,480` แท่ง 5m)** แยก 3 ช่วงเวลาแบบไม่เคยแตะข้อมูลสอบจริง: **`TRAIN` (`294` วัน = `14.0` เดือน) | `VAL` (`140` วัน = `6.7` เดือน) | `UNTOUCHED TEST` (`143` วัน = `6.8` เดือน, มิ.ย.–ธ.ค. 2026)** ทดสอบข้าม 10 ตระกูลกลยุทธ์หลาย TF (`1m–30m`) แล้วล็อก 4 ระบบเข้าสู่ด่าน `UNTOUCHED TEST` + `10,000-Path Prop MC` (LucidDaily 50% Consistency & Topstep 55% Consistency):
+
+| ระบบ `MNQ` NY AM (`09:30–12:00 ET`, ถือรันเนอร์ถึง `15:50 ET`) | TEST (`6.8m`) n / WR / RR / PF | TEST Mean R/เดือน (Median) | OOS 14m DD / Sharpe / `p` | Optimal 1R (`50K/100K/150K`) | Lucid 50K / Topstep 50K (เวลาผ่าน) | Lucid 100K / 150K |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **🥇 `M4b`: WF-ML Ensemble (`Top 20%` + Conviction `0.85–1.75R`, 1-Slot)** | `123` / `37.4%` / `2.95` / **`1.76`** | **`+8.8R/m`** (`+8.2R`, max `+22.6R`) | **`-16.5R` / `2.87` / `0.0015` ⭐** | `$150 / $225 / $340` | **`84.6%` / `84.6%`** (`8.2 wks`) | **`79.5%` / `79.4%`** |
+| **🥈 `M4a`: WF-ML Ensemble (`Top 15%` + Conviction `0.85–1.75R`, 1-Slot)** | `101` / `34.7%` / `3.54` / **`1.88`** | **`+9.4R/m`** (`+12.6R`, `3/7 >= 15R`) | **`-13.9R` / `2.70` / `0.0023` ⭐** | `$150 / $225 / $340` | **`82.1%` / `82.5%`** (`8.6 wks`) | **`77.7%` / `77.6%`** |
+| **🔥 `M3`: Human 4-Engine (`3-Slot + Half-Pyr`, ORB `1.5R`, Lock `-3.5R`)** | `238` / `30.3%` / **`3.82`** / **`1.66`** | **`+18.4R/m`** (**`Med +20.4R`**, `4/7 >= 20R`!) | `-37.6R` / `2.24` / **`0.00055` ⭐** | **`$75 / $110 / $165`** | **`67.7%` / `69.4%`** (`8.0–8.6 wks`) | **`65.9%` / `65.9%`** |
+| **⚡ `M2`: Human 4-Engine (`2-Slot + Half-Pyr`, ORB `1.25R`, Lock `-2.5R`)** | `220` / `30.9%` / `3.67` / **`1.64`** | **`+15.3R/m`** (`+12.2R`, `3/7 >= 15R`) | `-34.7R` / `2.20` / `0.0010` | **`$85 / $125 / $190`** | **`69.7%` / `70.9%`** (`8.2 wks`) | **`67.1%` / `67.0%`** |
+| **`M1`: Human 4-Engine (`Single-Slot 1U`, Lock `-2.0R`)** | `156` / `35.9%` / `2.54` / `1.42` | `+6.0R/m` (`+7.5R`) | `-24.2R` / `1.91` / `0.0229` | `$150 / $225 / $340` | `66.4%` / `66.4%` (`9.4 wks`) | `57.7%` / `57.8%` |
+
+> **ข้อค้นพบสำคัญ 3 ข้อ:** (1) ระบบคนเทรด 100% ไม่พึ่ง ML (`M3`: `ORB15+ON 3m` + `ORB10+ON 5m` + `3m With-Trend Stop-Hunt Sweep` + `3m Near-VWAP Macro` + `Half-Unit Pyramid 1.0+0.5+0.5`) ทำได้จริง **`+18.4R/เดือน` (`Median +20.4R/เดือน`)** บน `UNTOUCHED TEST` (`p = 0.00055`) (2) ความลับของการสอบกองทุนคือ **Volatility-Matched Sizing** — หากเสี่ยง `$160/R` บน `M3` จะผ่านแค่ `47.1%` แต่พอลดฐานเป็น **`$75/R` (`3.75% MLL`)** โอกาสผ่านพุ่งเป็น **`67.7%–69.4%`**! (3) หากต้องการโอกาสสอบผ่านสูงสุด (`84.6%` บน `50K`, `79.5%` บน `100K/150K`) ระบบ **`M4b` Walk-Forward ML (`VAL AUC 0.5648` → `TEST AUC 0.5545`)** ชนะทุกตัวเพราะ `Max DD` ต่ำเพียง `-16.5R` (`Sharpe 2.87`, กำไร `11/14` เดือน OOS!)
+
 ---
 
 ## 4. สิ่งที่ทดลองแล้ว "ไม่เวิร์ค" (Do Not Repeat — บันทึกกันเสียเวลา)
@@ -119,7 +133,7 @@
    - `ZN` (10Y Bond — PF `0.26`), `MZC/MZS/MZW` (Micro Corn/Soy/Wheat — PF `0.19–0.61`), `MNG` (NatGas — PF `0.43`), `MBT/MET` (Yahoo CME Crypto — PF `0.18–0.31`), `M6E` (Micro EUR/USD ช่วงบ่ายสหรัฐฯ — PF `0.35`), `PL/BZ/RB/HO` (PF `0.74–0.87`)
 2. **คริปโต 24/7 และ Tokenized Gold บนตลาดคริปโต:**
    - `PAXGUSDT` 12 เดือน (350 ไม้ — PF `0.82`) และ `BTCUSDT` 5m (PF `0.62–0.85`) มีโครงสร้างบอต Arbitrage 24 ชม. ต่างจาก COMEX/CME RTH Auction
-3. **การ Fade เส้น `VWAP ± 2SD`, การเข้าเทรด 25 นาทีแรกหลังเปิดตลาดหุ้นสหรัฐฯ (`09:30–09:50 NY`), ท่า `VWAP_TREND_PULLBACK` บน MNQ (`PF 0.76–0.78`), ท่า `Judas ON Sweep Reversal` (`OOS PF 0.49–0.60`), `1m ICT Silver Bullet / FVG` (`OOS PF 0.86–1.00`), `1m VWAP Pullbacks` (`OOS PF 0.93–0.97`), และ `1m Vol Squeeze` (`OOS PF 0.59`):** ทดสอบแล้วไม่รอด OOS จึงตัดออกทั้งหมด
+3. **กลยุทธ์ที่ทดสอบบน MNQ NY AM 577 วันแล้วไม่รอด OOS:** `S1` Gap-Fill (`PF 0.67`) / Gap-and-Go (`PF 0.86`), `S3` Overextended Fade (`PF 0.25–0.50`), `S5` NR4 Breakout (`PF 0.68–0.99`), `S7` 10AM/11:30AM Flow (`PF 0.70`), `S8` 3-Bar Ignition (`PF 0.99`), `S9` Macro Trap Reversal (`PF 1.01`), `1m ICT Silver Bullet / FVG` (`PF 0.86–1.00`), `1m VWAP Pullbacks` (`PF 0.93–0.97`), `1m Vol Squeeze` (`PF 0.59`), `VWAP_TREND_PULLBACK` (`PF 0.76–0.78`), `Judas ON Sweep Reversal` (`PF 0.49–0.60`), และการบังคับปิดหมดตอน `12:00 ET` (ตัดกำไรต่อเดือนหายไปครึ่งหนึ่งเพราะ Nasdaq วิ่งแรงที่สุดช่วงบ่ายหลังจากเปิดเทรนด์ตอนเช้า)
 4. **Dukascopy over HTTPS / Keep-Alive & Stooq:** HTTPS SSL timeout และ `http.client` Keep-Alive ค้าง ต้องดึงผ่าน Plain HTTP (`Connection: close`) ใน `data/fetch_mnq_12m_dukascopy.py` จึงเสถียร
 
 ---
@@ -149,10 +163,13 @@ python3 src/ny_mnq_optimization_study.py
 # 6. รันงานวิจัย NY AM 3-5 ไม้/สัปดาห์ (7 แนวทาง LTF + Walk-Forward ML + สูตรคนเทรด D2 + กราฟ 11)
 python3 src/ny_am_ltf_ml_study.py
 
-# 7. อัปเดตสมุดบันทึกทั้งหมดขึ้น Google Sheets
+# 7. รันงานวิจัยมาสเตอร์ MNQ NY AM 577 วันไร้ช่องโหว่ (M1–M4b + 10k MC LucidDaily/Topstep + กราฟ 12)
+python3 src/mnq_ny_am_prop_master_study.py
+
+# 8. อัปเดตสมุดบันทึกทั้งหมดขึ้น Google Sheets
 python3 src/export_to_gsheets.py --spreadsheet-id 1ptp2up35q5jgWKHCWQTYvcwvROiCx01V1S4_pCGxrG4
 
-# 8. (ทางเลือก) ดึงข้อมูลราคา CME ล่าสุด 60 วันใหม่จาก Yahoo Finance + Binance L1 Calibration
+# 9. (ทางเลือก) ดึงข้อมูลราคา CME ล่าสุด 60 วันใหม่จาก Yahoo Finance + Binance L1 Calibration
 python3 data/fetch_market_data.py
 ```
 

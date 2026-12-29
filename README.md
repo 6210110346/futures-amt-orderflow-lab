@@ -73,6 +73,14 @@
 
 ![NY AM LTF Paradigms, Walk-Forward ML & LucidDaily](results/figures/11_ny_am_ltf_paradigms_and_ml_frontier.png)
 
+### 🏆 งานวิจัยมาสเตอร์เฉพาะ `MNQ` NY AM (`577` วันไร้ช่องโหว่, `784,910` แท่ง 1m) — ปลดล็อก `+15–20R/เดือน` & สอบ `LucidDaily / Topstep`
+
+อุดช่องโหว่ปฏิทินครบ 28 เดือนเต็ม (`r = 0.99420` vs Real CME `NQ=F`) แยก **`TRAIN` (`14.0m`) | `VAL` (`6.7m`) | `UNTOUCHED TEST` (`6.8m`, มิ.ย.–ธ.ค. 2026)** อย่างเด็ดขาด:
+- **🔥 สายคนเทรดล้วนไม่พึ่ง ML (`M3`: 4-Engine `ORB15+ON 3m` + `ORB10+ON 5m` + `3m Sweep` + `3m Near-VWAP` + `Half-Unit Pyramid`, `3 Slots`, Lock `-3.5R`):** ทำได้จริง **`+18.4R/เดือน`** (**`Median +20.4R/เดือน`**, `4/7` เดือน `>= +20R`!) บน `UNTOUCHED TEST` (`PF 1.66`, `RR 3.82`, `OOS p = 0.00055`) และเมื่อใช้ **Volatility-Matched Sizing (`1R = $75 / $110 / $165`)** สอบผ่าน `LucidDaily 50K` **`67.7%`** / `Topstep 50K` **`69.4%`** (`8.0–8.6 สัปดาห์`)! *(รุ่นบาลานซ์ `M2` 2-Slot ทำ `+15.3R/เดือน` TEST และผ่าน `Topstep 50K` ถึง **`70.9%`**!)*
+- **🥇 สายอัตราสอบผ่านสูงสุด (`M4b`: Expanding-Window Walk-Forward 3-Model ML `Top 20%` + Conviction `0.85R–1.75R`, 1-Slot):** `VAL AUC 0.5648` → `TEST AUC 0.5545`, `TEST +8.8R/เดือน` (`PF 1.76`, `Sharpe 2.84`, กำไร **`11/14` เดือน OOS** โดยเดือนแย่สุดแค่ `-5.06R`!), สอบผ่าน **`LucidDaily & Topstep 50K` สูงถึง `84.6%`** (`8.2 สัปดาห์`) และ **`100K / 150K` ถึง `79.5%`**!
+
+![MNQ-Only NY AM Prop Master Study & Chart 12](results/figures/12_mnq_ny_am_high_r_and_prop_master.png)
+
 ---
 
 ## 📚 หลักสูตรสอนเทรดกองทุนฟิวเจอร์สด้วย Order Flow & AMT (7 บทเรียนฉบับจับมือทำ)
