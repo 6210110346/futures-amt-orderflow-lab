@@ -56,6 +56,14 @@
 
 ![ผลวิจัย MNQ vs 1x Mini NQ 28 เดือน](results/figures/09_mnq_only_30m_equity_and_setup_comparison.png)
 
+### 🚀 อัปเกรดเฉพาะ NY Session (`09:30–15:50 ET`): `ORB15 + ONH/ONL + Value Migration + Hold to EOD`
+
+จากการทดสอบกว่า **130 รูปแบบ** แยก In-Sample / Out-of-Sample บน `MNQ` 28 เดือน:
+- **🏆 Champion A (2-Setup NY: `ORB15+ON+ValMig+TightORB` + `ValMig Imbalance` → Hold EOD, `n=146`):** **`RR 2.48`**, **`PF 1.94`** *(IS `1.74` → **OOS `2.15`**)*, กำไร **`+$25,774`** (`p = 0.0036`), ดันอัตราสอบผ่าน LucidDaily 10k MC พุ่งเป็น **`90.9%` (`50K`)** และ **`93.4%` (`150K`)**!
+- **🥈 Sniper B (`ORB15+ON+ValMig+TightORB+StrongFlow`, `n=46`):** Pure EOD ได้ **`WR 52.2%`**, **`RR 2.53`**, **`PF 2.76`** *(OOS **`2.85`**)* | แบบ `VWAP Trail` ได้ **`WR 58.7%`**, `RR 1.90`, `PF 2.71` | แบบ `BE@0.8R` ได้ `WR 63.0%*` (`PF 3.10`, OOS `3.07`)
+
+![NY-Session MNQ WR vs RR Efficient Frontier & Champions](results/figures/10_ny_mnq_wr_rr_frontier_and_champions.png)
+
 ---
 
 ## 📚 หลักสูตรสอนเทรดกองทุนฟิวเจอร์สด้วย Order Flow & AMT (7 บทเรียนฉบับจับมือทำ)

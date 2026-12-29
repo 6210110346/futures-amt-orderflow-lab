@@ -13,7 +13,7 @@
 | **Google Sheets Workbook (4 แท็บ + สูตรสด + กราฟ)** | https://docs.google.com/spreadsheets/d/1ptp2up35q5jgWKHCWQTYvcwvROiCx01V1S4_pCGxrG4/edit | ✅ อัปเดตครบ 410 ไม้ |
 | **ชุดทดสอบความถูกต้อง (`pytest`)** | `tests/test_engine.py` *(6 unit tests: 70% VA, Zero-Lookahead, L1 BVC, EOD/Intraday, Guardrails, LucidDaily)* | ✅ ผ่าน 6/6 |
 | **หลักสูตรสอนภาษาไทย** | `course/01..07_*.md` *(7 บทเรียนตั้งแต่พื้นฐาน AMT ถึงเจาะลึก LucidDaily 20 พอร์ต)* | ✅ สมบูรณ์ |
-| **กราฟวิเคราะห์ระดับสถาบัน** | `results/figures/01..09_*.png` *(9 ภาพความละเอียดสูง รวมถึง Chart 09 MNQ vs NQ 28 เดือน)* | ✅ ตรวจสอบด้วยตาครบ |
+| **กราฟวิเคราะห์ระดับสถาบัน** | `results/figures/01..10_*.png` *(10 ภาพความละเอียดสูง รวมถึง Chart 10 NY-Session MNQ Frontier)* | ✅ ตรวจสอบด้วยตาครบ |
 | **Antigravity Skills ที่ติดตั้งถาวร** | `quant-backtest-guard`, `futures-position-sizer`, `databento-futures-orderflow`, `futures-amt-research` | ✅ พร้อมเรียกใช้ทุกแชท |
 
 ---
@@ -89,6 +89,20 @@
 3. **ห้ามเทรด `1x Mini NQ` (`$20/pt`) สอบกองทุน:** ความเสี่ยงเฉลี่ย **`$1,323/ไม้`** ไม้แย่สุด **`-$3,199`** (แตกทั้ง `50K` และ `100K` ในไม้เดียว!) ทำให้อัตราสอบผ่านร่วงเหลือแค่ `17%–34%`
 4. **ข้อจำกัดด้านความเร็ว:** เทรด `MNQ` เฉพาะท่า Imbalance ตัวเดียวมีสัญญาณราว ~`1.7 ไม้/สัปดาห์` จึงใช้เวลาสอบผ่านนาน (`79–97` วันสัญญาณ หรือราว `6–8` เดือนปฏิทิน) เทียบกับพอร์ต 9 ตลาดที่ผ่านใน `14–18` วัน
 
+### 3.4 งานวิจัยปรับจูนเฉพาะช่วง NY Session (`09:30–15:50 ET`) — พิสูจน์เส้น Efficient Frontier (`WR` vs `RR`)
+
+ทดสอบกว่า **130 การทดลองแบบ Zero-Lookahead** แยก **In-Sample (`ส.ค. 2024 – ต.ค. 2025`)** และ **Out-of-Sample (`พ.ย. 2025 – ธ.ค. 2026`)** อย่างเคร่งครัดเพื่อหาสูตรที่ดันทั้ง `Win Rate` และ `RR` ขึ้นสูงสุด:
+
+| ระบบ NY-Session `MNQ` (150K Scale, 28 เดือน) | จำนวนไม้ | WR (`>0.2R` จริง) | Avg RR | PF (IS → OOS) | กำไรสุทธิ (Max DD) | `p-value` | 10k MC LucidDaily 150K (50K) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **เดิม: Baseline Imbalance-Only (50/50 TP1/TP2)** | `211` | `50.2%` | `1.32` | `1.34` (`1.09 → 1.60`) | `+$12,373` (`-$3,752`) | `0.0306` | `71.2%` (`55.3%`) |
+| **ใหม่ 🏆 Champ A: 2-Setup NY (`ORB15+ON` + `ValMig Imb` → Hold EOD)** | **`146`** | `43.8%` (`41.8%`) | **`2.48`** | **`1.94`** (**`1.74 → 2.15`**) | **`+$25,774`** (**`-$2,344`**) | **`0.0036` ⭐** | **`93.4%`** (**`90.9%`**) |
+| **ใหม่ 🥈 Sniper B Pure: `ORB15+ON+ValMig+TightORB+StrongFlow` → EOD** | `46` | **`52.2%`** (`50.0%`) | **`2.53`** | **`2.76`** (**`2.64 → 2.85`**) | `+$13,604` (`-$1,170`) | **`0.0071` ⭐** | *(~20 ไม้/ปี)* |
+| **ใหม่ Sniper B + `5m RTH VWAP Trail` หลัง `+0.8R`** | `46` | **`58.7%`** (`52.2%`) | `1.90` | **`2.71`** (`3.61 → 2.22`) | `+$11,027` (`-$1,170`) | `0.0057` | — |
+| **ใหม่ Sniper B + `BE@0.8R (+0.05R)` → Hold EOD** | `46` | **`63.0%*`** (`39.1%`) | `1.82` | **`3.10`** (**`3.17 → 3.07`**) | `+$13,026` (`-$1,170`) | `0.0086` | — |
+
+> **ข้อสรุปทางวิทยาศาสตร์ที่ซื่อสัตย์:** การทำ **True WR > 60% พร้อม Avg RR > 2.0 (โดยไม่นับไม้ BE Scratch และไม่ Overfit)** ต้องใช้ `PF > 3.0` ซึ่งไม่เกิดขึ้นจริงบนข้อมูล OOS ของ Nasdaq แต่การอัปเกรดเป็น **Champ A (`PF 1.94`, `RR 2.48`, `OOS PF 2.15`)** สามารถดันอัตราสอบผ่าน LucidDaily `50K` จาก `55.3%` → **`90.9%`** และ `150K` จาก `71.2%` → **`93.4%`** โดยลด Max DD เหลือเพียงครึ่งเดียวของ MLL!
+
 ---
 
 ## 4. สิ่งที่ทดลองแล้ว "ไม่เวิร์ค" (Do Not Repeat — บันทึกกันเสียเวลา)
@@ -97,7 +111,7 @@
    - `ZN` (10Y Bond — PF `0.26`), `MZC/MZS/MZW` (Micro Corn/Soy/Wheat — PF `0.19–0.61`), `MNG` (NatGas — PF `0.43`), `MBT/MET` (Yahoo CME Crypto — PF `0.18–0.31`), `M6E` (Micro EUR/USD ช่วงบ่ายสหรัฐฯ — PF `0.35`), `PL/BZ/RB/HO` (PF `0.74–0.87`)
 2. **คริปโต 24/7 และ Tokenized Gold บนตลาดคริปโต:**
    - `PAXGUSDT` 12 เดือน (350 ไม้ — PF `0.82`) และ `BTCUSDT` 5m (PF `0.62–0.85`) มีโครงสร้างบอต Arbitrage 24 ชม. ต่างจาก COMEX/CME RTH Auction
-3. **การ Fade เส้น `VWAP ± 2SD`, การเข้าเทรด 25 นาทีแรกหลังเปิดตลาดหุ้นสหรัฐฯ (`09:30–09:50 NY`), ท่า `VWAP_TREND_PULLBACK` บน MNQ (`PF 0.76–0.78`), และการเทรด MNQ บนแท่ง `1m/2m` เปล่า (`PF 0.38–0.52`):** ทดสอบแล้วขาดทุนชัดเจน จึงตัดออกทั้งหมด
+3. **การ Fade เส้น `VWAP ± 2SD`, การเข้าเทรด 25 นาทีแรกหลังเปิดตลาดหุ้นสหรัฐฯ (`09:30–09:50 NY`), ท่า `VWAP_TREND_PULLBACK` บน MNQ (`PF 0.76–0.78`), ท่า `Judas ON Sweep Reversal` (`OOS PF 0.49–0.60`), และการเทรด MNQ บนแท่ง `1m/2m` เปล่า (`PF 0.38–0.52`):** ทดสอบแล้วขาดทุนชัดเจน จึงตัดออกทั้งหมด
 4. **Dukascopy over HTTPS / Keep-Alive & Stooq:** HTTPS SSL timeout และ `http.client` Keep-Alive ค้าง ต้องดึงผ่าน Plain HTTP (`Connection: close`) ใน `data/fetch_mnq_12m_dukascopy.py` จึงเสถียร
 
 ---
@@ -121,10 +135,13 @@ python3 src/lucid_daily_study.py
 # 4. รันงานวิจัยเจาะจง MNQ vs 1x Mini NQ 28 เดือน (211 ไม้ Imbalance / 435 ไม้ Generic + กราฟ 09)
 python3 src/mnq_only_study.py
 
-# 5. อัปเดตสมุดบันทึกทั้งหมดขึ้น Google Sheets
+# 5. รันงานวิจัยปรับจูน NY-Session MNQ (Champ A PF 1.94 / Sniper B PF 2.76-3.10 + กราฟ 10)
+python3 src/ny_mnq_optimization_study.py
+
+# 6. อัปเดตสมุดบันทึกทั้งหมดขึ้น Google Sheets
 python3 src/export_to_gsheets.py --spreadsheet-id 1ptp2up35q5jgWKHCWQTYvcwvROiCx01V1S4_pCGxrG4
 
-# 6. (ทางเลือก) ดึงข้อมูลราคา CME ล่าสุด 60 วันใหม่จาก Yahoo Finance + Binance L1 Calibration
+# 7. (ทางเลือก) ดึงข้อมูลราคา CME ล่าสุด 60 วันใหม่จาก Yahoo Finance + Binance L1 Calibration
 python3 data/fetch_market_data.py
 ```
 
