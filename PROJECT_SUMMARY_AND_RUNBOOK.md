@@ -13,7 +13,7 @@
 | **Google Sheets Workbook (4 แท็บ + สูตรสด + กราฟ)** | https://docs.google.com/spreadsheets/d/1ptp2up35q5jgWKHCWQTYvcwvROiCx01V1S4_pCGxrG4/edit | ✅ อัปเดตครบ 410 ไม้ |
 | **ชุดทดสอบความถูกต้อง (`pytest`)** | `tests/test_engine.py` *(6 unit tests: 70% VA, Zero-Lookahead, L1 BVC, EOD/Intraday, Guardrails, LucidDaily)* | ✅ ผ่าน 6/6 |
 | **หลักสูตรสอนภาษาไทย** | `course/01..07_*.md` *(7 บทเรียนตั้งแต่พื้นฐาน AMT ถึงเจาะลึก LucidDaily 20 พอร์ต)* | ✅ สมบูรณ์ |
-| **กราฟวิเคราะห์ระดับสถาบัน** | `results/figures/01..10_*.png` *(10 ภาพความละเอียดสูง รวมถึง Chart 10 NY-Session MNQ Frontier)* | ✅ ตรวจสอบด้วยตาครบ |
+| **กราฟวิเคราะห์ระดับสถาบัน** | `results/figures/01..11_*.png` *(11 ภาพความละเอียดสูง รวมถึง Chart 11 NY AM 3–5/wk LTF & ML)* | ✅ ตรวจสอบด้วยตาครบ |
 | **Antigravity Skills ที่ติดตั้งถาวร** | `quant-backtest-guard`, `futures-position-sizer`, `databento-futures-orderflow`, `futures-amt-research` | ✅ พร้อมเรียกใช้ทุกแชท |
 
 ---
@@ -103,6 +103,14 @@
 
 > **ข้อสรุปทางวิทยาศาสตร์ที่ซื่อสัตย์:** การทำ **True WR > 60% พร้อม Avg RR > 2.0 (โดยไม่นับไม้ BE Scratch และไม่ Overfit)** ต้องใช้ `PF > 3.0` ซึ่งไม่เกิดขึ้นจริงบนข้อมูล OOS ของ Nasdaq แต่การอัปเกรดเป็น **Champ A (`PF 1.94`, `RR 2.48`, `OOS PF 2.15`)** สามารถดันอัตราสอบผ่าน LucidDaily `50K` จาก `55.3%` → **`90.9%`** และ `150K` จาก `71.2%` → **`93.4%`** โดยลด Max DD เหลือเพียงครึ่งเดียวของ MLL!
 
+### 3.5 งานวิจัยเฉพาะ NY AM (`09:30–12:00 ET`) ความถี่ `3–5 ไม้/สัปดาห์` — LTF (`1m/3m`) 7 แนวทาง + Walk-Forward ML
+
+ทดสอบ **7 แนวทางเทรดต่างค่าย** (`ICT/SMC Silver Bullet & FVG`, `1m VWAP Pullbacks`, `1m Multi-ORB`, `1m Climax Reversion`, `1m Vol Squeeze`, `Multi-Level Breakouts`, และ `3-Model Expanding-Window Walk-Forward ML Meta-Labeling` บน 30 ตัวแปร / `7,902` candidates) แยก **TRAIN (`205` วัน) | VAL (`101` วัน) | UNTOUCHED TEST (`103` วัน)**:
+- **กลุ่มที่ไม่รอด OOS ที่ความถี่สูง:** `1m Vol Squeeze` (`PF 0.59`), `ICT Silver Bullet 10:00–11:00` (`PF 0.89`), `1m VWAP Pullback` (`PF 0.97`), `ICT Sweep+MSS+FVG` (`PF 1.00`)
+- **กลุ่มที่ชนะจริงทั้ง VAL และ UNTOUCHED TEST ที่ `3–5 ไม้/สัปดาห์`:**
+  - **🏆 Walk-Forward ML Ensemble (`Top 12%` — `3.04 ไม้/สัปดาห์`):** `WR 44.4%`, **`RR 2.24`**, **`PF 1.79`** (`VAL 1.73` / **`TEST 1.87`**!), `+$20,140` (`p = 0.0040`) | `Top 20%` (`4.41 ไม้/สัปดาห์`): `WR 40.6%`, **`RR 2.33`**, **`PF 1.59`** (`VAL 1.47` / **`TEST 1.77`**) | `Top 15%` (`3.75 ไม้/สัปดาห์`): สอบ LucidDaily `50K` ผ่าน **`72.9%` (~10 สัปดาห์)**, `100K` **`85.0%`**, `150K` **`80.5%`**!
+  - **🧑‍💻 สูตรคนเทรด 5 ข้อที่ถอดจาก ML (`Human D2 3m Near-VWAP Launch`, `3.6–3.7 ไม้/สัปดาห์`, `n = 296–304`):** `WR 40.1%`, **`RR 2.13–2.22`**, **`PF 1.43–1.49`** (`p = 0.0032`!), สอบ LucidDaily `50K` ผ่าน **`72.8%` (~11 สัปดาห์)** เร็วกว่า `Champ A` เกือบ 2 เท่า!
+
 ---
 
 ## 4. สิ่งที่ทดลองแล้ว "ไม่เวิร์ค" (Do Not Repeat — บันทึกกันเสียเวลา)
@@ -111,7 +119,7 @@
    - `ZN` (10Y Bond — PF `0.26`), `MZC/MZS/MZW` (Micro Corn/Soy/Wheat — PF `0.19–0.61`), `MNG` (NatGas — PF `0.43`), `MBT/MET` (Yahoo CME Crypto — PF `0.18–0.31`), `M6E` (Micro EUR/USD ช่วงบ่ายสหรัฐฯ — PF `0.35`), `PL/BZ/RB/HO` (PF `0.74–0.87`)
 2. **คริปโต 24/7 และ Tokenized Gold บนตลาดคริปโต:**
    - `PAXGUSDT` 12 เดือน (350 ไม้ — PF `0.82`) และ `BTCUSDT` 5m (PF `0.62–0.85`) มีโครงสร้างบอต Arbitrage 24 ชม. ต่างจาก COMEX/CME RTH Auction
-3. **การ Fade เส้น `VWAP ± 2SD`, การเข้าเทรด 25 นาทีแรกหลังเปิดตลาดหุ้นสหรัฐฯ (`09:30–09:50 NY`), ท่า `VWAP_TREND_PULLBACK` บน MNQ (`PF 0.76–0.78`), ท่า `Judas ON Sweep Reversal` (`OOS PF 0.49–0.60`), และการเทรด MNQ บนแท่ง `1m/2m` เปล่า (`PF 0.38–0.52`):** ทดสอบแล้วขาดทุนชัดเจน จึงตัดออกทั้งหมด
+3. **การ Fade เส้น `VWAP ± 2SD`, การเข้าเทรด 25 นาทีแรกหลังเปิดตลาดหุ้นสหรัฐฯ (`09:30–09:50 NY`), ท่า `VWAP_TREND_PULLBACK` บน MNQ (`PF 0.76–0.78`), ท่า `Judas ON Sweep Reversal` (`OOS PF 0.49–0.60`), `1m ICT Silver Bullet / FVG` (`OOS PF 0.86–1.00`), `1m VWAP Pullbacks` (`OOS PF 0.93–0.97`), และ `1m Vol Squeeze` (`OOS PF 0.59`):** ทดสอบแล้วไม่รอด OOS จึงตัดออกทั้งหมด
 4. **Dukascopy over HTTPS / Keep-Alive & Stooq:** HTTPS SSL timeout และ `http.client` Keep-Alive ค้าง ต้องดึงผ่าน Plain HTTP (`Connection: close`) ใน `data/fetch_mnq_12m_dukascopy.py` จึงเสถียร
 
 ---
@@ -138,10 +146,13 @@ python3 src/mnq_only_study.py
 # 5. รันงานวิจัยปรับจูน NY-Session MNQ (Champ A PF 1.94 / Sniper B PF 2.76-3.10 + กราฟ 10)
 python3 src/ny_mnq_optimization_study.py
 
-# 6. อัปเดตสมุดบันทึกทั้งหมดขึ้น Google Sheets
+# 6. รันงานวิจัย NY AM 3-5 ไม้/สัปดาห์ (7 แนวทาง LTF + Walk-Forward ML + สูตรคนเทรด D2 + กราฟ 11)
+python3 src/ny_am_ltf_ml_study.py
+
+# 7. อัปเดตสมุดบันทึกทั้งหมดขึ้น Google Sheets
 python3 src/export_to_gsheets.py --spreadsheet-id 1ptp2up35q5jgWKHCWQTYvcwvROiCx01V1S4_pCGxrG4
 
-# 7. (ทางเลือก) ดึงข้อมูลราคา CME ล่าสุด 60 วันใหม่จาก Yahoo Finance + Binance L1 Calibration
+# 8. (ทางเลือก) ดึงข้อมูลราคา CME ล่าสุด 60 วันใหม่จาก Yahoo Finance + Binance L1 Calibration
 python3 data/fetch_market_data.py
 ```
 

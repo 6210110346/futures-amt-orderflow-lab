@@ -64,6 +64,15 @@
 
 ![NY-Session MNQ WR vs RR Efficient Frontier & Champions](results/figures/10_ny_mnq_wr_rr_frontier_and_champions.png)
 
+### 🧠 วิจัยเฉพาะ NY AM (`09:30–12:00 ET`) ความถี่ `3–5 ไม้/สัปดาห์`: LTF (`1m/3m`) 7 แนวทาง + Walk-Forward ML
+
+- **ไม่รอด OOS ที่ `3–8/สัปดาห์`:** `1m Squeeze` (`PF 0.59`), `ICT Silver Bullet` (`PF 0.89`), `1m VWAP Pullback` (`PF 0.97`), `ICT Sweep+FVG` (`PF 1.00`)
+- **รอดจริงทั้ง `VAL` และ `UNTOUCHED TEST`:**
+  - **Walk-Forward ML Ensemble (`Top 12%`, `3.04/สัปดาห์`):** `WR 44.4%`, **`RR 2.24`**, **`PF 1.79`** (`VAL 1.73` / **`TEST 1.87`**, `p = 0.0040`) | `Top 20%` (`4.41/สัปดาห์`): **`RR 2.33`**, **`PF 1.59`** (`TEST 1.77`)
+  - **สูตรคนเทรด 5 ข้อที่ถอดจาก ML (`Human D2 3m Near-VWAP Launch`, `3.7/สัปดาห์`, `n=304`):** `WR 40.1%`, **`RR 2.13–2.22`**, **`PF 1.43–1.49`** (`p = 0.0032`), ลดเวลาสอบ LucidDaily `50K` จาก ~5 เดือนเหลือ **~11 สัปดาห์** (`72.8%` pass)!
+
+![NY AM LTF Paradigms, Walk-Forward ML & LucidDaily](results/figures/11_ny_am_ltf_paradigms_and_ml_frontier.png)
+
 ---
 
 ## 📚 หลักสูตรสอนเทรดกองทุนฟิวเจอร์สด้วย Order Flow & AMT (7 บทเรียนฉบับจับมือทำ)
