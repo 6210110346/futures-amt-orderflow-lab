@@ -81,6 +81,15 @@
 
 ![MNQ-Only NY AM Prop Master Study & Chart 12](results/figures/12_mnq_ny_am_high_r_and_prop_master.png)
 
+### 📖 งานวิจัยตรวจสอบตำรา `Orderflow by PPnoFlow` (`1,484` ไม้ Order Flow vs `2,251` ไม้ Level-Only)
+
+แปลงกฎใน `orderflow_by_ppnoflow.md` (`68% VP` + `30m TPO/IB` + `Naked POC/LVN` + `Absorption / True CVD Divergence / Exhaustion / Stacked Imbalance`) ทดสอบแบบ Zero-Lookahead บน **`MNQ` 28 เดือน (`n=667`)**, **`MGC` 28 เดือน (`n=772`)** และ **`BTCUSDT` True Exchange L1 (`n=45`)**:
+- **เทรดตามตำราตรงๆ ครบ 4 ท่า (หลัง `10:30 ET`):** ขาดทุนสุทธิทุกตลาด (`MNQ PF 0.95 / -19.8R`, `MGC PF 0.80 / -90.9R`, `BTC_L1 PF 0.50 / -13.6R`, ผ่าน Lucid 50K เพียง `2%–10%`) เพราะ `77%` เป็นท่าสวนเทรนด์โดยไม่มีตัวกรองเทรนด์ใหญ่ (`Daily EMA-20`)
+- **หลักฐาน Order Flow Ablation:** บน `MNQ` การยืนยันด้วย Order Flow ลดขาดทุนจาก `-52.4R → -19.8R`, ลด Max DD เกือบครึ่ง (`-68.9R → -37.6R`) และดัน `OOS PF` จาก `0.82 → 1.03`
+- **เพชรเม็ดงามที่ชนะทั้ง IS & OOS จริง:** ท่า **`Prior LVN Rejection + Order Flow` บน `MNQ` (`n=98`)** ได้ **`WR 50.0%`**, **`RR 1.43`**, **`PF 1.43`**, **`+20.4R`** (`IS PF 1.54` → **`OOS PF 1.34`**, `p = 0.0583`)!
+
+![Orderflow by PPnoFlow 1,484-Trade Audit Dashboard](results/figures/13_ppnoflow_textbook_orderflow_audit.png)
+
 ---
 
 ## 📚 หลักสูตรสอนเทรดกองทุนฟิวเจอร์สด้วย Order Flow & AMT (7 บทเรียนฉบับจับมือทำ)

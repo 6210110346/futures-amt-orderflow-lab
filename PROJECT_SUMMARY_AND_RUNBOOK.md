@@ -125,6 +125,13 @@
 
 > **ข้อค้นพบสำคัญ 3 ข้อ:** (1) ระบบคนเทรด 100% ไม่พึ่ง ML (`M3`: `ORB15+ON 3m` + `ORB10+ON 5m` + `3m With-Trend Stop-Hunt Sweep` + `3m Near-VWAP Macro` + `Half-Unit Pyramid 1.0+0.5+0.5`) ทำได้จริง **`+18.4R/เดือน` (`Median +20.4R/เดือน`)** บน `UNTOUCHED TEST` (`p = 0.00055`) (2) ความลับของการสอบกองทุนคือ **Volatility-Matched Sizing** — หากเสี่ยง `$160/R` บน `M3` จะผ่านแค่ `47.1%` แต่พอลดฐานเป็น **`$75/R` (`3.75% MLL`)** โอกาสผ่านพุ่งเป็น **`67.7%–69.4%`**! (3) หากต้องการโอกาสสอบผ่านสูงสุด (`84.6%` บน `50K`, `79.5%` บน `100K/150K`) ระบบ **`M4b` Walk-Forward ML (`VAL AUC 0.5648` → `TEST AUC 0.5545`)** ชนะทุกตัวเพราะ `Max DD` ต่ำเพียง `-16.5R` (`Sharpe 2.87`, กำไร `11/14` เดือน OOS!)
 
+### 3.7 งานวิจัยตรวจสอบตำรา `Orderflow by PPnoFlow` (`1,484` ไม้ Order Flow vs `2,251` ไม้ Level-Only)
+
+แปลงทุกเลเยอร์ที่ทดสอบได้ในตำรา (`68% Volume Profile VAH/POC/VAL/HVN/LVN` + `30m TPO & Initial Balance` + `Naked POC` + `Overnight VP` + `Sub-Bar Absorption / True CVD Divergence / Exhaustion / Stacked Imbalance` + `รอ 1 ชม. หลังเปิดตลาด RTH`) ทดสอบแบบ Zero-Lookahead บน **`MNQ` 28 เดือน (`577` วัน)**, **`MGC` 28 เดือน (`594` วัน)** และ **`BTCUSDT` ข้อมูล True Exchange L1 `true_delta` จริง (`60` วัน)**:
+- **ผลลัพธ์ตรงไปตรงมาเมื่อเทรดตามตำราครบทั้ง 4 ท่า (Post-IB + Order Flow):** **`MNQ` (`n=667`, `PF 0.95`, `-19.8R`, Lucid 50K `9.8%`)**, **`MGC` (`n=772`, `PF 0.80`, `-90.9R`, Lucid 50K `2.3%`)**, **`BTC_L1` (`n=45`, `PF 0.50`, `-13.6R`)** — **ขาดทุนสุทธิ** เพราะ `77%` ของสัญญาณในตำราเป็นท่าสวนเทรนด์ (`S1 Accepting Balance` & `S2 Rejecting Balance`) โดยไม่มีตัวกรองเทรนด์ใหญ่ (`Daily EMA-20`) และการรอหลัง `10:30 ET` ทำให้ตกรถคลื่น Breakout ช่วงเปิดตลาด
+- **หลักฐาน Order Flow Ablation:** บน `MNQ` การเพิ่มตัวกรอง Order Flow ของตำราช่วยตัดไม้เสียออก `369` ไม้ ลดขาดทุนจาก `-52.4R → -19.8R`, ลด Max DD เกือบครึ่ง (`-68.9R → -37.6R`) และดัน `OOS PF` จาก `0.82 → 1.03` แต่ไม่เพียงพอจะชดเชยการเทรดสวนเทรนด์ใหญ่
+- **เพชรเม็ดงามที่ผ่านทั้ง IS และ OOS จริงจากตำรา:** ท่า **`Prior LVN Rejection + Order Flow (CVD Div / Absorption)` บน `MNQ` (`n=98`)** ทำได้ **`WR 50.0%`**, **`RR 1.43`**, **`PF 1.43`**, **`+20.4R`** (`IS PF 1.54 (+11.9R)` → **`OOS PF 1.34 (+8.5R)`**, `p = 0.0583`) และ **`S4 Seeking Balance AM→EOD` บน `MGC` (`n=96`)** ทำได้ `PF 1.12` (`IS 1.13 → OOS 1.09`, `+6.4R`) — สคริปต์รันซ้ำ: `python3 src/ppnoflow_orderflow_backtest.py` (กราฟ 13)
+
 ---
 
 ## 4. สิ่งที่ทดลองแล้ว "ไม่เวิร์ค" (Do Not Repeat — บันทึกกันเสียเวลา)
@@ -166,10 +173,13 @@ python3 src/ny_am_ltf_ml_study.py
 # 7. รันงานวิจัยมาสเตอร์ MNQ NY AM 577 วันไร้ช่องโหว่ (M1–M4b + 10k MC LucidDaily/Topstep + กราฟ 12)
 python3 src/mnq_ny_am_prop_master_study.py
 
-# 8. อัปเดตสมุดบันทึกทั้งหมดขึ้น Google Sheets
+# 8. รัน Backtest ตรวจสอบตำรา Orderflow by PPnoFlow (1,484 ไม้ MNQ/MGC/True-L1 BTC + กราฟ 13)
+python3 src/ppnoflow_orderflow_backtest.py
+
+# 9. อัปเดตสมุดบันทึกทั้งหมดขึ้น Google Sheets
 python3 src/export_to_gsheets.py --spreadsheet-id 1ptp2up35q5jgWKHCWQTYvcwvROiCx01V1S4_pCGxrG4
 
-# 9. (ทางเลือก) ดึงข้อมูลราคา CME ล่าสุด 60 วันใหม่จาก Yahoo Finance + Binance L1 Calibration
+# 10. (ทางเลือก) ดึงข้อมูลราคา CME ล่าสุด 60 วันใหม่จาก Yahoo Finance + Binance L1 Calibration
 python3 data/fetch_market_data.py
 ```
 
